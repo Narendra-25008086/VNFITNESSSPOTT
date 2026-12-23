@@ -1,0 +1,43 @@
+name: Build and Publish Permanent Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Package build zip
+        run: cd dist && zip -r ../vn-fitness-spott-dist.zip .
+
+      - name: Publish permanent GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest vn-fitness-spott-dist.zip --clobber
+          else
+            gh release create latest vn-fitness-spott-dist.zip \
+              --title "Latest Build" \
+              --notes "Permanent production build of VN Fitness Spott (automatically updated on every push to main)."
+          fi

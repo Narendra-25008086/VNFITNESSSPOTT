@@ -1,0 +1,873 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VN Fitness Spot — George Town, Chennai (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="056c34510f2a8c11===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F5B800',
+        'on-primary': '#0B0B0B',
+        'primary-bright': '#FFD23F',
+        'primary-container': '#261A00',
+        'on-primary-container': '#FFDF9F',
+        'secondary': '#FF9F1C',
+        'on-secondary': '#0B0B0B',
+        'surface': '#0B0B0B',
+        'surface-container': '#161616',
+        'surface-container-high': '#1C1B1B',
+        'surface-container-highest': '#313030',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#B8B8B8',
+        'outline': '#474746',
+        'outline-gold': '#795900',
+        'error': '#FF5449',
+        'on-error': '#0B0B0B',
+        'success': '#4ADE80',
+        'on-success': '#0B0B0B',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-mobile': '48px',
+        'section-desktop': '80px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'stat': ['"Bebas Neue"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '68px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['44px', { lineHeight: '42px', letterSpacing: '1px', fontWeight: '400' }],
+        'display-lg': ['56px', { lineHeight: '54px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'display-lg-mobile': ['36px', { lineHeight: '36px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '42px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '32px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '30px', letterSpacing: '0.6px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'stat-lg': ['52px', { lineHeight: '52px', letterSpacing: '1px', fontWeight: '400' }],
+        'stat-lg-mobile': ['38px', { lineHeight: '38px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '500ms',
+        'heavy-lift': '2400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'heavy-lift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'heavy-lift': 'cubic-bezier(0.45, 0, 0.55, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    /* Raw industrial concrete & film grain */
+    .concrete-bg {
+      background-color: #0B0B0B;
+      background-image: radial-gradient(circle at 20% 20%, rgba(245, 184, 0, 0.05) 0%, transparent 45%),
+                        radial-gradient(circle at 80% 70%, rgba(255, 159, 28, 0.04) 0%, transparent 40%);
+    }
+    .gold-glow-text {
+      text-shadow: 0 0 18px rgba(245, 184, 0, 0.35);
+    }
+    .gold-sheen-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .gold-sheen-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gold-sheen-btn:hover::after, .gold-sheen-btn:active::after {
+      transform: translateX(320%);
+    }
+
+    /* Word reveal */
+    @keyframes wordReveal {
+      0% { opacity: 0; filter: blur(6px); transform: translateY(8px); }
+      100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+    }
+    .reveal-word {
+      display: inline-block;
+      animation: wordReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      opacity: 0;
+    }
+
+    /* Heavy breathing & muscle tension motion */
+    @keyframes chestBreathe {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.015) translateY(-2px); }
+    }
+    .breathe-heavy {
+      animation: chestBreathe 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    /* Deadlift & Curl & Pull-up animations */
+    @keyframes deadliftBar {
+      0%, 100% { transform: translateY(14px); }
+      45%, 55% { transform: translateY(-6px); }
+    }
+    .deadlift-bar {
+      animation: deadliftBar 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes curlArm {
+      0%, 100% { transform: rotate(12deg); }
+      50% { transform: rotate(-38deg); }
+    }
+    .curl-arm {
+      animation: curlArm 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      transform-box: fill-box;
+      transform-origin: top center;
+    }
+    @keyframes pullUpBody {
+      0%, 100% { transform: translateY(14px); }
+      50% { transform: translateY(-2px); }
+    }
+    .pullup-body {
+      animation: pullUpBody 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    .wa-pulse {
+      animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes borderPulse {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(245, 184, 0, 0.5), 0 0 18px rgba(245, 184, 0, 0.15); }
+      50% { box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.9), 0 0 28px rgba(245, 184, 0, 0.35); }
+    }
+    .popular-pulse {
+      animation: borderPulse 2.6s ease-in-out infinite;
+    }
+
+    /* Tape label corner accent */
+    .tape-label {
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+<body class="concrete-bg text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Subtle Film Grain Overlay -->
+  <svg class="pointer-events-none fixed inset-0 z-40 w-full h-full opacity-10" aria-hidden="true">
+    <filter id="vn-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+      <feColorMatrix type="saturate" values="0"></feColorMatrix>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#vn-grain)"></rect>
+  </svg>
+
+  <!-- 1. LOADING SCREEN (Auto-fades & dismissible) -->
+  <div id="loading-screen" class="fixed inset-0 z-50 bg-surface flex flex-col items-center justify-center p-gutter-lg transition-opacity duration-surface-enter" aria-live="polite">
+    <div class="w-48 flex flex-col items-center gap-gutter-md">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXAkkOK8qyrTHCRKJ9ITPJzIGuT2S2cAU87fwxxc0eB9FAyy5IE_j1mwYVoZUaisOHbrRPyQmQbQiczl9c5t0JdRIONkB8_TWnh09NspBrtor3mWBKqtRlJYMjOtPArKIf5BRn84RFqKqKc90hS6Bpwa92S4h6GmlpDjmq4hNXKa4KdJ4QU5uIbpWCLm7oQTx2-8zDwBAMpVMO_nRLgeoGNDAV8ylfkwb5QwaAGCPIMIssreZ0iK61Ewg" alt="VN Fitness Spot Logo" class="w-40 h-auto rounded-xs border border-outline-gold" data-stitch-original-src="d5b22010add64669===../../uploads/image-08c57f.png">
+      <!-- Realistic Deadlift Silhouette SVG -->
+      <svg viewBox="0 0 120 70" class="w-28 h-16 text-primary" aria-hidden="true">
+        <g class="deadlift-bar">
+          <rect x="10" y="42" width="100" height="3" fill="currentColor"></rect>
+          <rect x="14" y="32" width="6" height="23" rx="1" fill="currentColor"></rect>
+          <rect x="22" y="35" width="4" height="17" rx="1" fill="#FF9F1C"></rect>
+          <rect x="100" y="32" width="6" height="23" rx="1" fill="currentColor"></rect>
+          <rect x="94" y="35" width="4" height="17" rx="1" fill="#FF9F1C"></rect>
+        </g>
+        <path d="M52 16 C52 10, 68 10, 68 16 L72 28 L68 42 L52 42 L48 28 Z" fill="#FFFFFF" opacity="0.9"></path>
+        <circle cx="60" cy="9" r="5" fill="#F5B800"></circle>
+      </svg>
+      <p class="font-mono text-mono-sm text-primary uppercase tracking-widest" data-design-text-token="mono-sm">Loading Iron · Mannady</p>
+      <button type="button" onclick="dismissLoader()" class="mt-2 font-label text-label-sm text-on-surface-variant underline uppercase" data-design-text-token="label-sm">Enter Gym</button>
+    </div>
+  </div>
+
+  <!-- FLOATING SCROLL PROGRESS BAR WITH RUNNING BODYBUILDER SILHOUETTE -->
+  <div class="fixed top-0 left-0 right-0 z-40 h-1 bg-surface-container-high">
+    <div id="scroll-progress" class="h-full bg-primary w-0 relative transition-transform duration-state-change">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 text-primary-bright absolute -right-2 -top-1.5" aria-hidden="true">
+        <path fill="currentColor" d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 2. STICKY NAVIGATION -->
+  <header id="site-nav" class="sticky top-1 z-30 bg-surface/90 backdrop-blur-md border-b border-outline">
+    <div class="px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+      <a href="#home" class="flex items-center gap-gutter-sm shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXAkkOK8qyrTHCRKJ9ITPJzIGuT2S2cAU87fwxxc0eB9FAyy5IE_j1mwYVoZUaisOHbrRPyQmQbQiczl9c5t0JdRIONkB8_TWnh09NspBrtor3mWBKqtRlJYMjOtPArKIf5BRn84RFqKqKc90hS6Bpwa92S4h6GmlpDjmq4hNXKa4KdJ4QU5uIbpWCLm7oQTx2-8zDwBAMpVMO_nRLgeoGNDAV8ylfkwb5QwaAGCPIMIssreZ0iK61Ewg" alt="VN Fitness Spot" class="h-9 w-auto rounded-xs border border-outline-gold" data-stitch-original-src="d5b22010add64669===../../uploads/image-08c57f.png">
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg leading-none text-on-surface tracking-wider uppercase" data-design-text-token="title-lg">VN Fitness <span class="text-primary">Spot</span></span>
+          <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">George Town</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#enquiry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="gold-sheen-btn bg-primary hover:bg-primary-bright text-on-primary font-label text-label-sm font-bold px-3 py-2 rounded-sm uppercase tracking-wider">
+          <span data-design-text-token="label-sm">Join Now</span>
+        </a>
+        <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" class="w-10 h-10 flex items-center justify-center bg-surface-container border border-outline rounded-sm text-on-surface">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Drawer -->
+    <nav id="mobile-menu" hidden class="bg-surface-container border-t border-outline-gold px-page-margin py-gutter-md">
+      <ul class="grid grid-cols-2 gap-gutter-sm font-headline text-headline-md uppercase tracking-wider">
+        <li><a href="#home" onclick="closeMenu()" class="block py-1.5 text-on-surface hover:text-primary" data-design-text-token="headline-md">Home</a></li>
+        <li><a href="#about" onclick="closeMenu()" class="block py-1.5 text-on-surface hover:text-primary" data-design-text-token="headline-md">About</a></li>
+        <li><a href="#services" onclick="closeMenu()" class="block py-1.5 text-on-surface hover:text-primary" data-design-text-token="headline-md">Services</a></li>
+        <li><a href="#trainers" onclick="closeMenu()" class="block py-1.5 text-on-surface hover:text-primary" data-design-text-token="headline-md">Trainers</a></li>
+        <li><a href="#pricing" onclick="closeMenu()" class="block py-1.5 text-on-surface hover:text-primary" data-design-text-token="headline-md">Pricing</a></li>
+        <li><a href="#gallery" onclick="closeMenu()" class="block py-1.5 text-on-surface hover:text-primary" data-design-text-token="headline-md">Gallery</a></li>
+        <li><a href="#contact" onclick="closeMenu()" class="block py-1.5 text-primary" data-design-text-token="headline-md">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="min-h-screen pb-24">
+
+    <!-- 3. HERO SECTION -->
+    <section id="home" class="relative overflow-hidden border-b border-outline">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQrwdZYg9JYjEk9E1W_NABjRlfe3BsRaTq5Sf4hOsAYzcl6R1DyH5pce8fQJc8hw5P1yjNN7Ko9wxS9qB6NV5Rb0E8Ltdsx3rcBD7pthNKVl2rxkAeyAJ_1LxPbSU58JcO-YpTgpOGzTZfsZjW5LFZ0e7vzCvkoS-FGzxNo7GZtuRZZEvZHzgg3M_MPmT75id97zBtlXXQCvVGkvI6EfMWRVYPxFfn_Z04-tCfnq0UMbGXhg" alt="VN Fitness Spot lifting floor in George Town Chennai" class="absolute inset-0 w-full h-full object-cover opacity-40" data-stitch-original-src="8b829740d10ec305===../../images/hero_gym_bg.jpg">
+      <div class="absolute inset-0 bg-gradient-to-b from-surface/90 via-surface/70 to-surface"></div>
+
+      <div class="relative z-10 px-page-margin pt-gutter-xl pb-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="inline-flex items-center gap-gutter-xs self-start bg-surface-container/90 border border-outline-gold px-2.5 py-1 rounded-xs -rotate-1 tape-label">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">EST. 2017 · MANNADY METRO</span>
+        </div>
+
+        <h1 class="font-headline text-display-xl-mobile text-on-surface uppercase tracking-wide text-balance" data-design-text-token="display-xl-mobile">
+          <span class="reveal-word" style="animation-delay:0.05s">BUILD</span>
+          <span class="reveal-word" style="animation-delay:0.12s">YOUR</span>
+          <span class="reveal-word text-primary gold-glow-text" style="animation-delay:0.20s">BEST SELF</span>
+          <span class="reveal-word" style="animation-delay:0.28s">AT</span>
+          <span class="reveal-word text-primary gold-glow-text" style="animation-delay:0.36s">VN FITNESS SPOT</span>
+        </h1>
+
+        <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+          Weight training. Cardio. Personal coaching. Nutrition. Right by Mannady Metro. No excuses. Just reps.
+        </p>
+
+        <!-- Primary Conversion CTAs -->
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <a href="https://wa.me/918825785534?text=Hi%20VN%20Fitness%20Spot%2C%20I%20want%20to%20enquire%20about%20membership." target="_blank" rel="noopener" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="gold-sheen-btn inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-bright text-on-primary font-body font-bold px-gutter-lg py-3.5 rounded-sm uppercase tracking-wider shadow-lg">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Chat on WhatsApp</span>
+          </a>
+          <a href="tel:+918825785534" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container/90 hover:bg-primary-container text-primary border border-primary font-body font-bold px-gutter-lg py-3.5 rounded-sm uppercase tracking-wider">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Call Now · 88257 85534</span>
+          </a>
+        </div>
+
+        <!-- Realistic Brand Bodybuilder Character Pose -->
+        <div class="relative mt-gutter-sm border border-outline-gold rounded-sm overflow-hidden bg-surface-container rotate-1">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmM29mU1xjgZJJHkitIaVQmfyO7wxRJTb1LT5OBJeAGIWvlmac0jF0aGoZ9Gvj8mnEcqmOxuV0Vqls1bz1Zy_MJjVYku1dbe1pVCclqiKaGqCLtJYDAh7dDOUP5gEKnTcARERGpZcckiQaGDU1i8ur3sBxKJ7lc9NcyeuuBg5k3FXyIUrlaR1j-B-R5-6ynTEK5nJIXpC4RIOuYpDgfCP43qLJ4XTM-32uv6K_qUqc9hYFl7aG7FMbeJOBTHX120c" alt="VN Fitness Spot realistic bodybuilder flexing under gold rim light" class="w-full h-80 object-cover object-top breathe-heavy" data-stitch-original-src="db50126752628f09===../../images/brand_bodybuilder_hero.jpg">
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-surface via-surface/75 to-transparent p-gutter-md flex items-end justify-between">
+            <div>
+              <span class="font-mono text-mono-sm text-primary uppercase block" data-design-text-token="mono-sm">IRON DISCIPLINE</span>
+              <span class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">George Town&#39;s Lifting Floor</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">06:00–22:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. STATS SECTION WITH BARBELL CURL VISUAL -->
+    <section class="px-page-margin py-section-mobile border-b border-outline">
+      <div class="flex items-center justify-between mb-gutter-lg">
+        <div>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface uppercase" data-design-text-token="headline-lg-mobile">Proven On The <span class="text-primary">Floor</span></h2>
+          <!-- Brush stroke underline SVG -->
+          <svg viewBox="0 0 180 10" class="w-36 h-2.5 text-primary mt-1" aria-hidden="true">
+            <path d="M2 7 Q45 2, 95 6 T176 4" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <!-- Bodybuilder Controlled Barbell Curl SVG -->
+        <svg viewBox="0 0 64 64" class="w-14 h-14 text-primary shrink-0" aria-hidden="true">
+          <circle cx="32" cy="14" r="6" fill="#FFFFFF"></circle>
+          <path d="M22 24 L42 24 L39 44 L25 44 Z" fill="#F5B800"></path>
+          <g class="curl-arm">
+            <rect x="16" y="24" width="6" height="18" rx="2" fill="#FFFFFF"></rect>
+            <rect x="42" y="24" width="6" height="18" rx="2" fill="#FFFFFF"></rect>
+            <rect x="8" y="40" width="48" height="3" fill="#FF9F1C"></rect>
+          </g>
+        </svg>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div class="bg-surface-container border border-outline p-gutter-md rounded-sm">
+          <span class="font-stat text-stat-lg-mobile text-primary gold-glow-text tabular-nums block counter" data-target="650" data-suffix="+" data-design-text-token="stat-lg-mobile">650+</span>
+          <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Active Members</span>
+        </div>
+        <div class="bg-surface-container border border-outline p-gutter-md rounded-sm">
+          <span class="font-stat text-stat-lg-mobile text-primary gold-glow-text tabular-nums block counter" data-target="6" data-suffix data-design-text-token="stat-lg-mobile">6</span>
+          <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Certified Trainers</span>
+        </div>
+        <div class="bg-surface-container border border-outline p-gutter-md rounded-sm">
+          <span class="font-stat text-stat-lg-mobile text-primary gold-glow-text tabular-nums block counter" data-target="9" data-suffix="+" data-design-text-token="stat-lg-mobile">9+</span>
+          <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Years in George Town</span>
+        </div>
+        <div class="bg-surface-container border border-outline p-gutter-md rounded-sm">
+          <span class="font-stat text-stat-lg-mobile text-primary gold-glow-text tabular-nums block" data-design-text-token="stat-lg-mobile">6 DAYS</span>
+          <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Open Every Week</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES (4 CARDS) -->
+    <section id="services" class="px-page-margin py-section-mobile border-b border-outline">
+      <div class="mb-gutter-lg">
+        <h2 class="font-headline text-headline-lg-mobile text-on-surface uppercase" data-design-text-token="headline-lg-mobile">What You <span class="text-primary">Train With</span></h2>
+        <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Built for serious strength, conditioning, and real-world fat loss.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-gutter-lg">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-sm overflow-hidden">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJU3HxxuS06-gwmIFrLXpvCRcp3s3_hiEzF_bQ-ZGqDU7l5x_CsZjL8I6PvtekTL2EVSmELSOfQSjDHEAuz1JPoLJ__lYYrq4doEo8fDXgUabL1X_4vvFZwiBGlkzSC23sPyClG1mZMMkC6qXpmLlCmfVsz-TaIJynRp6HHAjonIl5BUs3mu10tAV12r3g6IlrN4EsRuxPOiOGtNQ2SHkP4Jumkwfm-2FIoUgjfku4bY1lP5Cp5NWqrIsjFQYldy0" alt="Weight Training free weights and power racks" class="w-full h-48 object-cover" data-stitch-original-src="ceaf1af8958ca389===../../images/service_weight_training.jpg">
+            <span class="material-symbols-outlined absolute top-3 right-3 bg-surface/90 text-primary p-2 rounded-sm border border-outline-gold" aria-hidden="true">fitness_center</span>
+          </div>
+          <div class="p-gutter-md">
+            <h3 class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Weight Training</h3>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Free weights, power racks, plate-loaded and cable machines maintained daily.</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-sm overflow-hidden">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-Gsd_iS8Ad-yS9wwKSYTu24z2NsnWJtfmSPTcIirYStAi1oHXSg2gVagjCSaxFzvVRsvYB0_SNJheKvJFUkRfjbAgSntUBPZ2mYWox5d_NQ2grGHKoYyjIoaOIQy1WTgeMlnLM6SIrz0itca17SIXnoOmZ0gqgjsFrP1GXyRQveCUiukMhU_aVoibaQUJ7BbAthanQHfxEnX35R2kgy5osLUqtQIeSEaMTh-oE5g348zqt6bk3mSBMFy0rvw" alt="Cardio zone with treadmills and spin bikes" class="w-full h-48 object-cover" data-stitch-original-src="7cd840027912f4dc===../../images/service_cardio_zone.jpg">
+            <span class="material-symbols-outlined absolute top-3 right-3 bg-surface/90 text-primary p-2 rounded-sm border border-outline-gold" aria-hidden="true">directions_run</span>
+          </div>
+          <div class="p-gutter-md">
+            <h3 class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Cardio Zone</h3>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Treadmills, cross trainers, spin bikes, and rowers for stamina and conditioning.</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-sm overflow-hidden">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrARlzkPVtOvcsnE3Nuw3JbyzK_DGgYMjg6CIFhwh1dTO6Ykr2qbZcZH-n1BHyDMlrUtQ6OJKfVMB8qejHAKALZwPLi3iErVOHZDkLodipPc6ojABf3GG6VR5iUC_euIlELMU2cr_wWCo9RV-LyAK_Pe3qSmdu-zHNHJRhvvQm8V2JcQ83iQkZMO8t1xAUuLv3X3f7x0mnBLXgdyXKg3ucs7PQxfcLN-b8E_IQJnxLsbI5uDqJq6RBrCx7wpuaf1OTvOPNg" alt="One-to-one personal training coaching" class="w-full h-48 object-cover" data-stitch-original-src="ad409d39b76cf95f===../../images/service_personal_training.jpg">
+            <span class="material-symbols-outlined absolute top-3 right-3 bg-surface/90 text-primary p-2 rounded-sm border border-outline-gold" aria-hidden="true">sports</span>
+          </div>
+          <div class="p-gutter-md">
+            <h3 class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Personal Training</h3>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">One-to-one coaching with a custom plan, form checks, and weekly progression.</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-sm overflow-hidden">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAii5t16uUkAeqcxVvsZgfwo3PJS3gEVDKjpC7agfVfLI4bNVsZrPIq7U9HMVloZ2QMtZxmHcSFfF5ExyehqzUlgMBR_XpywSbcjQmyJVcSI--6bgy7S3FHm5TdIVFs89LwjPooUrzgC32cgDY1SVBgBYwCU8jj8WosV_tNwYtlM-_6nCDfoPH83G8GLTwKawqRIqiajYEViOPecIkdnhzp0mrhHvGFXM7gP7pRaV7TlBt801xpOE0Ut74q" alt="Budget-friendly Indian high protein meal prep" class="w-full h-48 object-cover" data-stitch-original-src="ff17233e093eeb6c===../../images/service_nutrition.jpg">
+            <span class="material-symbols-outlined absolute top-3 right-3 bg-surface/90 text-primary p-2 rounded-sm border border-outline-gold" aria-hidden="true">restaurant</span>
+          </div>
+          <div class="p-gutter-md">
+            <h3 class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Diet &amp; Nutrition</h3>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Simple, budget-friendly Indian meal plans for fat loss, muscle gain, or staying fit.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. ABOUT SECTION -->
+    <section id="about" class="px-page-margin py-section-mobile border-b border-outline">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="relative bg-surface-container p-2 border border-outline-gold rounded-sm -rotate-1">
+          <span class="absolute -top-3 left-4 bg-primary text-on-primary font-mono text-mono-sm px-2 py-0.5 rounded-xs uppercase tape-label" data-design-text-token="mono-sm">Since 2017</span>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZ8zzY6rDvHq52MsCNGEjBCtzY0_tIOOp8RQ3fCFVPXHRrmsDOOagdFDaggazsd5WTRpSpLMDpbb-B2v0DYRXMzW0jQLiCxRwjfLNThnT28MPdru-3A2AbdZsN5a0rceU0PGNDfbH7Ghz8sf4KsfrGlkFLlCxe6S56i0cUlM5uxTCNQUB35nsr5dNvYf6fp76hugkBMdOaKFyivMuHa71HbvuXjGoemy2dHEjpEoJo1DSae0SFo2zPlg" alt="VN Fitness Spot members training in George Town" class="w-full h-56 object-cover rounded-xs" data-stitch-original-src="52e29fc52b3536ef===../../images/about_gym_floor.jpg">
+        </div>
+
+        <div>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface uppercase" data-design-text-token="headline-lg-mobile">Built By <span class="text-primary">Stubbornness</span></h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-gutter-sm text-pretty" data-design-text-token="body-md">
+            Started in 2017 with six machines and a lot of stubbornness. Today VN Fitness Spot is the heart of George Town&#39;s lifting crowd. No fancy talk, no pressure. Just good equipment, honest coaching, and people who push each other.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm bg-surface-container border border-outline p-3 rounded-sm">
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">precision_manufacturing</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Modern Equipment</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm bg-surface-container border border-outline p-3 rounded-sm">
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">verified</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Certified Trainers</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm bg-surface-container border border-outline p-3 rounded-sm">
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">local_fire_department</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Motivating Atmosphere</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WHY CHOOSE US -->
+    <section class="px-page-margin py-section-mobile border-b border-outline">
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface uppercase mb-gutter-md" data-design-text-token="headline-lg-mobile">Why Lifters <span class="text-primary">Stay Here</span></h2>
+      <div class="flex flex-wrap gap-gutter-sm">
+        <span class="inline-flex items-center gap-1.5 bg-surface-container border border-outline-gold px-3 py-2 rounded-sm font-label text-label-sm text-on-surface" data-design-text-token="label-sm"><span class="material-symbols-outlined text-primary text-base" aria-hidden="true">check_circle</span>Beginner Friendly</span>
+        <span class="inline-flex items-center gap-1.5 bg-surface-container border border-outline-gold px-3 py-2 rounded-sm font-label text-label-sm text-on-surface" data-design-text-token="label-sm"><span class="material-symbols-outlined text-primary text-base" aria-hidden="true">check_circle</span>Personal Plans</span>
+        <span class="inline-flex items-center gap-1.5 bg-surface-container border border-outline-gold px-3 py-2 rounded-sm font-label text-label-sm text-on-surface" data-design-text-token="label-sm"><span class="material-symbols-outlined text-primary text-base" aria-hidden="true">check_circle</span>Clean &amp; Hygienic</span>
+        <span class="inline-flex items-center gap-1.5 bg-surface-container border border-outline-gold px-3 py-2 rounded-sm font-label text-label-sm text-on-surface" data-design-text-token="label-sm"><span class="material-symbols-outlined text-primary text-base" aria-hidden="true">check_circle</span>Pocket-Friendly Fees</span>
+        <span class="inline-flex items-center gap-1.5 bg-surface-container border border-outline-gold px-3 py-2 rounded-sm font-label text-label-sm text-on-surface" data-design-text-token="label-sm"><span class="material-symbols-outlined text-primary text-base" aria-hidden="true">check_circle</span>Real Results</span>
+      </div>
+    </section>
+
+    <!-- 8. TRAINERS (TAP FOR BIO) -->
+    <section id="trainers" class="px-page-margin py-section-mobile border-b border-outline">
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface uppercase mb-gutter-xs" data-design-text-token="headline-lg-mobile">Your <span class="text-primary">Coaches</span></h2>
+      <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg" data-design-text-token="body-md">Tap a coach to see credentials and focus.</p>
+
+      <div class="grid grid-cols-1 gap-gutter-md">
+        <div role="button" tabindex="0" onclick="toggleTrainer(this)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline hover:border-primary rounded-sm overflow-hidden cursor-pointer">
+          <div class="flex items-center gap-gutter-md p-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCG4SxPxTUZjDXV36gbYr_I7A4NeGY18502NFfYo1Ad6OZUv5YG7_ENE2TTf61OiBjkwVGs03o9VVBhSARizaG9oien5BXy-g2RyVOEnYKCIzB6ccKMDoC1QTH37r1FYoCg_c5T_nrtVSXtO_Vn9WxAUwOzYufqBtPT2fpGXiZx2wwYLxVeS2BP4XeZgOarDUviJ35a58B6KdOWU1LHH3iWsumqL7iLb8eVk5w2IoahKNO4m6857w8" alt="Vinoth Kumar Head Coach" class="w-20 h-24 object-cover rounded-xs shrink-0" data-stitch-original-src="e99b79acbf83bf97===../../images/trainer_vinoth.jpg">
+            <div class="flex-1 min-w-0">
+              <h3 class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Vinoth Kumar</h3>
+              <p class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">Head Coach</p>
+              <span class="font-mono text-mono-sm text-on-surface-variant mt-1 inline-block" data-design-text-token="mono-sm">Tap for bio +</span>
+            </div>
+          </div>
+          <div class="trainer-bio hidden px-3 pb-3 pt-2 border-t border-outline">
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Strength and bodybuilding, 10 years experience, ACE certified.</p>
+          </div>
+        </div>
+
+        <div role="button" tabindex="0" onclick="toggleTrainer(this)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline hover:border-primary rounded-sm overflow-hidden cursor-pointer">
+          <div class="flex items-center gap-gutter-md p-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtKYvtlGKxq64eutNvOkcLN_YaqiHN3kvrQ0A9u1GpJM40kkl_bfywk9PcvVF3c8yu1qXmHwkf9EKqny4IUWrh6KGcipZJbxPn9MUPs1RNyU34-jWWmP4hMEJjALQc_jaHI2f7UBwsiZsfJ2RZyHNF-6u6jGWJ9ZE0izjZ3qRMSNVA6cnarMfLbyHp7sTiNPO0lr9nTfTOjzIRryZJDKYoD6sUz4__mqMDrZhNjnFknN9NfI04HA" alt="Priya Lakshmi Women&#39;s Fitness Coach" class="w-20 h-24 object-cover rounded-xs shrink-0" data-stitch-original-src="2eabe13c8c5d3a95===../../images/trainer_priya.jpg">
+            <div class="flex-1 min-w-0">
+              <h3 class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Priya Lakshmi</h3>
+              <p class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">Fat Loss &amp; Women&#39;s Fitness</p>
+              <span class="font-mono text-mono-sm text-on-surface-variant mt-1 inline-block" data-design-text-token="mono-sm">Tap for bio +</span>
+            </div>
+          </div>
+          <div class="trainer-bio hidden px-3 pb-3 pt-2 border-t border-outline">
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Fat loss and women&#39;s fitness, 6 years experience, ISSA certified.</p>
+          </div>
+        </div>
+
+        <div role="button" tabindex="0" onclick="toggleTrainer(this)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline hover:border-primary rounded-sm overflow-hidden cursor-pointer">
+          <div class="flex items-center gap-gutter-md p-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGAz75Bsfo00DdbUKgs4DsbaHGmc8QgkgedJWQq46GpYF0qUhyxSb8OmsBdggn7KqmBMHVVUTIWpjuVr19kiPjnsFNQMGP6-A16cov9LuuGTSFW_C7naUZQryoxZnctMNR4ygDSpY4rlDGmlAk8jLOiejr_kjGPINBz3pY9x-8w84MKQfaLilsr5T6rc2aPiurS0m4N0-APEKMk7794n2Ub3j4feuGTb0y_ZjBLGxG-mlrnv3K" alt="Arun Raj Functional Training Coach" class="w-20 h-24 object-cover rounded-xs shrink-0" data-stitch-original-src="61e0ae49a29858b0===../../images/trainer_arun.jpg">
+            <div class="flex-1 min-w-0">
+              <h3 class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Arun Raj</h3>
+              <p class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">Functional &amp; Cardio</p>
+              <span class="font-mono text-mono-sm text-on-surface-variant mt-1 inline-block" data-design-text-token="mono-sm">Tap for bio +</span>
+            </div>
+          </div>
+          <div class="trainer-bio hidden px-3 pb-3 pt-2 border-t border-outline">
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Functional training and cardio, 5 years experience, NASM certified.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PRICING -->
+    <section id="pricing" class="px-page-margin py-section-mobile border-b border-outline">
+      <div class="mb-gutter-lg">
+        <h2 class="font-headline text-headline-lg-mobile text-on-surface uppercase" data-design-text-token="headline-lg-mobile">Membership <span class="text-primary">Plans</span></h2>
+        <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Straightforward fees. Zero hidden charges.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-gutter-lg">
+        <!-- Monthly -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-baseline justify-between">
+            <h3 class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Monthly</h3>
+            <span class="font-stat text-stat-lg-mobile text-primary tabular-nums" data-design-text-token="stat-lg-mobile">₹1,200</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Full gym access, cardio zone, free orientation session.</p>
+          <a href="#enquiry" onclick="selectPlan(&#39;Weight Training&#39;)" class="w-full text-center bg-surface-container-high hover:bg-primary-container text-primary border border-primary font-bold py-3 rounded-sm uppercase tracking-wider font-label text-label-lg" data-design-text-token="label-lg">Enquire Now</a>
+        </article>
+
+        <!-- Quarterly (MOST POPULAR) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative bg-surface-container border-2 border-primary rounded-sm p-gutter-lg flex flex-col gap-gutter-md popular-pulse">
+          <span class="absolute -top-3 left-4 bg-primary text-on-primary font-mono text-mono-sm font-bold px-2.5 py-0.5 rounded-xs uppercase" data-design-text-token="mono-sm">Most Popular</span>
+          <div class="flex items-baseline justify-between pt-1">
+            <div>
+              <h3 class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Quarterly</h3>
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">Save ₹400</span>
+            </div>
+            <span class="font-stat text-stat-lg-mobile text-primary tabular-nums" data-design-text-token="stat-lg-mobile">₹3,200</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Everything in Monthly, plus a free diet chart and body-composition check.</p>
+          <a href="#enquiry" onclick="selectPlan(&#39;Weight Training&#39;)" class="gold-sheen-btn w-full text-center bg-primary hover:bg-primary-bright text-on-primary font-bold py-3 rounded-sm uppercase tracking-wider font-label text-label-lg" data-design-text-token="label-lg">Enquire Now</a>
+        </article>
+
+        <!-- Yearly -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-baseline justify-between">
+            <div>
+              <h3 class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Yearly</h3>
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">Save ₹3,900</span>
+            </div>
+            <span class="font-stat text-stat-lg-mobile text-primary tabular-nums" data-design-text-token="stat-lg-mobile">₹10,500</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Everything in Quarterly, plus 2 free personal training sessions and a gym T-shirt.</p>
+          <a href="#enquiry" onclick="selectPlan(&#39;Weight Training&#39;)" class="w-full text-center bg-surface-container-high hover:bg-primary-container text-primary border border-primary font-bold py-3 rounded-sm uppercase tracking-wider font-label text-label-lg" data-design-text-token="label-lg">Enquire Now</a>
+        </article>
+      </div>
+
+      <!-- Add-ons Strip -->
+      <div class="mt-gutter-lg bg-surface-container-high border border-outline-gold p-gutter-md rounded-sm flex flex-col gap-1">
+        <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">Optional Add-ons</span>
+        <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Personal Training <strong class="text-primary">₹4,000 / month</strong> · Custom Diet Plan <strong class="text-primary">₹800</strong></p>
+      </div>
+    </section>
+
+    <!-- 10. TRANSFORMATIONS (INTERACTIVE BEFORE/AFTER SLIDER) -->
+    <section class="px-page-margin py-section-mobile border-b border-outline">
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface uppercase mb-gutter-xs" data-design-text-token="headline-lg-mobile">Real <span class="text-primary">Transformations</span></h2>
+      <p class="font-body text-body-md text-on-surface-variant mb-gutter-md" data-design-text-token="body-md">Drag the gold divider to compare before and after.</p>
+
+      <!-- Member Selector Tabs -->
+      <div class="flex gap-gutter-xs mb-gutter-md">
+        <button type="button" onclick="setTransform(0, this)" class="tf-tab flex-1 py-2 px-2 rounded-sm font-label text-label-sm uppercase bg-primary text-on-primary font-bold" data-design-text-token="label-sm">Karthik S.</button>
+        <button type="button" onclick="setTransform(1, this)" class="tf-tab flex-1 py-2 px-2 rounded-sm font-label text-label-sm uppercase bg-surface-container text-on-surface-variant border border-outline" data-design-text-token="label-sm">Divya R.</button>
+        <button type="button" onclick="setTransform(2, this)" class="tf-tab flex-1 py-2 px-2 rounded-sm font-label text-label-sm uppercase bg-surface-container text-on-surface-variant border border-outline" data-design-text-token="label-sm">Mohammed A.</button>
+      </div>
+
+      <!-- Slider Container -->
+      <div class="relative w-full h-80 rounded-sm overflow-hidden border border-outline-gold bg-surface-container select-none">
+        <img id="tf-after-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBJlBOFE15dvsvreJnGn7lml5nJWGrivawVqcv0-4XjdwRBVKUY4QzTG-WnQVx8GdWXJxpNsrsAcpQvy6KwbZqOF0xdJ49us4JMxGAmhsVOVOalkLBGW3dmaaq78JJxE04Z2c0axbqoUqvR5arnZOFUHJBpsEXq_8Sjg8_E99fOvvKZpaCntOHpsSgEH8I5hcvsctdlElpy9H86fIXcWhLEdw37QmgVBNVFmAsifbIFTTGugI33eCCrcUwq3ATNVqM" alt="After transformation" class="absolute inset-0 w-full h-full object-cover object-top" data-stitch-original-src="bc5a51f765acefde===../../images/transform_karthik_after.jpg">
+        <div id="tf-before-wrap" class="absolute inset-0 overflow-hidden" style="width: 50%;">
+          <img id="tf-before-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBDZAjJyj_FcD17nHsnWC3TZUMVE5uLMn6XUVtN1DohFJfSBH2HKP5Q0a1Q1g_Yv64A1e_xZeQ2cZT5ImalVJPTh9UDs7ZBs39MkATOEcfCOn7GIJNNlV93MJa3XO1tMlI47OPTJmc2mfUV0NzGjNtHO5OlABB5vmSjRltDXnAJJ2wl7xr7YvJJhhviO2rkhThF0m1uOpciInGRCGCofHkJ_LQerf3VpAGNHa9dHgGNII-P44wawAxx4QmrjLZkE4n3EA" alt="Before transformation" class="w-full h-full object-cover object-top max-w-none" style="width: 358px;" data-stitch-original-src="22750c6b500a1479===../../images/transform_karthik_before.jpg">
+        </div>
+        <div id="tf-divider" class="absolute top-0 bottom-0 w-0.5 bg-primary pointer-events-none" style="left: 50%;">
+          <div class="w-7 h-7 -ml-3.5 rounded-full bg-primary text-on-primary flex items-center justify-center absolute top-1/2 -translate-y-1/2 shadow-lg">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">compare_arrows</span>
+          </div>
+        </div>
+        <input id="tf-range" type="range" min="10" max="90" value="50" aria-label="Before and after comparison slider" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20" oninput="updateSlider(this.value)">
+        <span class="absolute top-3 left-3 bg-surface/85 text-on-surface font-mono text-mono-sm px-2 py-0.5 rounded-xs" data-design-text-token="mono-sm">BEFORE</span>
+        <span class="absolute top-3 right-3 bg-primary text-on-primary font-mono text-mono-sm font-bold px-2 py-0.5 rounded-xs" data-design-text-token="mono-sm">AFTER</span>
+      </div>
+      <p id="tf-caption" class="font-title text-title-md text-primary mt-gutter-sm" data-design-text-token="title-md">Karthik S. · 12 weeks · Lost 9 kg</p>
+    </section>
+
+    <!-- 11. GALLERY (MASONRY + LIGHTBOX) -->
+    <section id="gallery" class="px-page-margin py-section-mobile border-b border-outline">
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface uppercase mb-gutter-md" data-design-text-token="headline-lg-mobile">Inside <span class="text-primary">VN Fitness Spot</span></h2>
+      <div class="columns-2 gap-gutter-sm space-y-gutter-sm">
+        <button type="button" onclick="openLightbox(&#39;../../images/gallery_1.jpg&#39;, &#39;Chalk &amp; Heavy Barbell&#39;)" class="block w-full overflow-hidden rounded-sm border border-outline">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCG5kjYO6DGNnSejVRaAtLWB7Aofv5m3EeDMJ5d8NEnBUSC_jv4DGoFOuJvBcH0kXXhGNLghGxhZG7Cxrj6L-Jm9NuUziq23qeM7RlRIFWcvN05me3hskBHdnyCPK81k_GEYLC8jRvZmC2wbE47oPzBfLJBU1udEI5Kl8wZ0w0L9anbNU1wUYiUSqJcR4Mg8xLVHogTL_HZkUWQrQDD4DbXSVl8LSEEMUyJxUhPIP960eJl" alt="Chalk-dusted hands gripping steel barbell" class="w-full h-auto object-cover" data-stitch-original-src="9e441005ae64ffe5===../../images/gallery_1.jpg">
+        </button>
+        <button type="button" onclick="openLightbox(&#39;../../images/gallery_2.jpg&#39;, &#39;Iron Dumbbell Rack&#39;)" class="block w-full overflow-hidden rounded-sm border border-outline">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjJWYLNiKVQgbplSrkQ7FpqRJiJmoBCkWlahurobTShw-Wpxud1EAFzNdzFfQn80eBfwXnULZN4GcCPAm0PTzdaVkaNw3jGs-oKQqNzruXjusqT7HHQGc4-rNPGrCE4cNQz2MzBJnuIQ81TrFme9LvjU2djWfXA5jx7ZX2ZSYpk7CGL4xAI1ajSjWXOx2pAEdDfkupj7cvxxYcN5ZggUoag4bn1ur8ix3uA4XYKo-tuLrC" alt="Worn iron dumbbells on rack" class="w-full h-auto object-cover" data-stitch-original-src="77e297a38d8fd651===../../images/gallery_2.jpg">
+        </button>
+        <button type="button" onclick="openLightbox(&#39;../../images/gallery_3.jpg&#39;, &#39;Evening Lifting Crowd&#39;)" class="block w-full overflow-hidden rounded-sm border border-outline">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2vx4XhAYu6LCFDl-mXZbhBJxf0gEfqZoc9wNzw_y-L4cKpmZnVHQ9Dl6Hk_KJ54q16sQGRuShZfLcymQEVMncpOs7bPNZSJlMNytePfEpxermEyGhsIb10pU3nxmApE7uwuU0i2WDvQpJJvgZLmDgwHAbuR7qFB0rXUTq3Kqvd-u_h4L8dfw91BBL_diRpXMcDm6-AcoIggQqnkv6ExtI5kJffuv2RADoAWdrzNor-PU" alt="Members training on the gym floor" class="w-full h-auto object-cover" data-stitch-original-src="d36231a4859e410e===../../images/gallery_3.jpg">
+        </button>
+        <button type="button" onclick="openLightbox(&#39;../../images/gallery_4.jpg&#39;, &#39;Power Squat Rack&#39;)" class="block w-full overflow-hidden rounded-sm border border-outline">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDph0AknHv1Iyre-PliuTdZl7U9jJcuwvuiHI-pKOqA2s5yZCkX6xUaVJd2BmTMOlHe0vAJdLa_Rb8qnZwx6-daYruuTNeqGuBCJNPxnuFagkMKvMQx5r2OEGCUDzeDockZMg9Qa1_gHO7x3eTYPNQX5x4QeBM1tX2twYlkZWBq57Hl9R6liqdSw0WNDIaPuUtRvDDA6DSVXIX-8-b3bG3zq_g0SbXooZN1GTDBod1cSLJI" alt="Squat rack loaded with iron plates" class="w-full h-auto object-cover" data-stitch-original-src="f1f527c7b8936a35===../../images/gallery_4.jpg">
+        </button>
+      </div>
+    </section>
+
+    <!-- 12. TESTIMONIALS (5 GOLD STARS) -->
+    <section class="px-page-margin py-section-mobile border-b border-outline">
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface uppercase mb-gutter-md" data-design-text-token="headline-lg-mobile">Member <span class="text-primary">Words</span></h2>
+      <div class="flex flex-col gap-gutter-md">
+        <blockquote class="bg-surface-container border border-outline p-gutter-md rounded-sm">
+          <div class="flex gap-0.5 text-primary mb-2" aria-label="5 out of 5 stars">
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">&#34;Came in after office hours with zero idea what to do. Vinoth anna built my plan and I&#39;m down 8 kg.&#34;</p>
+          <footer class="font-mono text-mono-sm text-primary mt-2" data-design-text-token="mono-sm">— Suresh M.</footer>
+        </blockquote>
+
+        <blockquote class="bg-surface-container border border-outline p-gutter-md rounded-sm">
+          <div class="flex gap-0.5 text-primary mb-2" aria-label="5 out of 5 stars">
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">&#34;Clean gym, no judgement, and Priya madam really pushes you. Best decision this year.&#34;</p>
+          <footer class="font-mono text-mono-sm text-primary mt-2" data-design-text-token="mono-sm">— Anitha K.</footer>
+        </blockquote>
+
+        <blockquote class="bg-surface-container border border-outline p-gutter-md rounded-sm">
+          <div class="flex gap-0.5 text-primary mb-2" aria-label="5 out of 5 stars">
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">&#34;Closest good gym to Mannady Metro. I train before work every day.&#34;</p>
+          <footer class="font-mono text-mono-sm text-primary mt-2" data-design-text-token="mono-sm">— Imran B.</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 13. ENQUIRY FORM -->
+    <section id="enquiry" class="px-page-margin py-section-mobile border-b border-outline">
+      <div class="bg-surface-container/90 backdrop-blur-md border border-outline-gold rounded-sm p-gutter-lg">
+        <h2 class="font-headline text-headline-lg-mobile text-on-surface uppercase mb-1" data-design-text-token="headline-lg-mobile">Start Your <span class="text-primary">Trial</span></h2>
+        <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg" data-design-text-token="body-md">Drop your number. We&#39;ll call or WhatsApp you back.</p>
+
+        <form id="enquiry-form" onsubmit="handleEnquiry(event)" class="flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface uppercase tracking-wider" data-design-text-token="label-sm">Name</span>
+            <input type="text" required placeholder="Your name" class="bg-surface-container-high border border-outline focus:border-primary focus:ring-1 focus:ring-primary text-on-surface placeholder-on-surface-variant rounded-sm px-3 py-3 text-body-md outline-none">
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface uppercase tracking-wider" data-design-text-token="label-sm">Phone</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-primary text-lg">call</span>
+              <input type="tel" required inputmode="numeric" placeholder="88257 85534" class="w-full bg-surface-container-high border border-outline focus:border-primary focus:ring-1 focus:ring-primary text-on-surface placeholder-on-surface-variant rounded-sm pl-10 pr-3 py-3 text-body-md outline-none">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface uppercase tracking-wider" data-design-text-token="label-sm">Interested In</span>
+            <select id="interest-select" class="bg-surface-container-high border border-outline focus:border-primary focus:ring-1 focus:ring-primary text-on-surface rounded-sm px-3 py-3 text-body-md outline-none">
+              <option>Weight Training</option>
+              <option>Cardio</option>
+              <option>Personal Training</option>
+              <option>Diet Plan</option>
+            </select>
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface uppercase tracking-wider" data-design-text-token="label-sm">Goal</span>
+              <select class="bg-surface-container-high border border-outline focus:border-primary focus:ring-1 focus:ring-primary text-on-surface rounded-sm px-3 py-3 text-body-md outline-none">
+                <option>Weight Loss</option>
+                <option>Muscle Gain</option>
+                <option>General Fitness</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface uppercase tracking-wider" data-design-text-token="label-sm">Preferred Time</span>
+              <select class="bg-surface-container-high border border-outline focus:border-primary focus:ring-1 focus:ring-primary text-on-surface rounded-sm px-3 py-3 text-body-md outline-none">
+                <option>Morning (6–10 AM)</option>
+                <option>Evening (4–10 PM)</option>
+              </select>
+            </label>
+          </div>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="gold-sheen-btn bg-primary hover:bg-primary-bright text-on-primary font-body font-bold py-3.5 px-gutter-lg rounded-sm uppercase tracking-wider mt-1">
+            <span data-design-text-token="label-lg" class="text-label-lg">Submit Enquiry</span>
+          </button>
+        </form>
+
+        <!-- Form Success State -->
+        <div id="enquiry-success" hidden class="py-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-4xl" aria-hidden="true">front_hand</span>
+          <h3 class="font-headline text-headline-md text-primary uppercase" data-design-text-token="headline-md">Got it. We&#39;ll call you soon.</h3>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Vinoth anna or our front desk will reach out shortly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. CONTACT & LOCATION -->
+    <section id="contact" class="px-page-margin py-section-mobile border-b border-outline">
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface uppercase mb-gutter-md" data-design-text-token="headline-lg-mobile">Find <span class="text-primary">The Gym</span></h2>
+
+      <!-- Stylized Dark Map with Gold Pin -->
+      <div class="relative bg-surface-container border border-outline-gold rounded-sm p-gutter-md mb-gutter-md overflow-hidden">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="font-mono text-mono-sm text-primary uppercase block" data-design-text-token="mono-sm">Near Mannady Metro</span>
+            <p class="font-body text-body-md text-on-surface mt-1" data-design-text-token="body-md">179, Amman Koil South, George Town, Chennai, Tamil Nadu 600001</p>
+            <p class="font-body text-body-md text-on-surface-variant mt-2" data-design-text-token="body-md"><strong class="text-on-surface">Timings:</strong> Morning 6 AM – 10 AM · Evening 4 PM – 10 PM</p>
+            <p class="font-mono text-mono-sm text-primary mt-2" data-design-text-token="mono-sm">Phone / WhatsApp: 88257 85534</p>
+          </div>
+          <span class="material-symbols-outlined text-primary text-3xl shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-xs">
+        <a href="https://maps.google.com/?q=179+Amman+Koil+South+George+Town+Chennai+600001" target="_blank" rel="noopener" class="bg-surface-container border border-outline hover:border-primary text-on-surface font-label text-label-sm py-3 px-2 rounded-sm text-center uppercase" data-design-text-token="label-sm">Directions</a>
+        <a href="https://wa.me/918825785534" target="_blank" rel="noopener" class="bg-primary text-on-primary font-label text-label-sm font-bold py-3 px-2 rounded-sm text-center uppercase" data-design-text-token="label-sm">WhatsApp</a>
+        <a href="tel:+918825785534" class="bg-surface-container border border-primary text-primary font-label text-label-sm font-bold py-3 px-2 rounded-sm text-center uppercase" data-design-text-token="label-sm">Call Now</a>
+      </div>
+    </section>
+
+    <!-- 15. FINAL BANNER -->
+    <section class="px-page-margin py-section-mobile bg-surface-container border-b border-outline text-center">
+      <h2 class="font-headline text-display-lg-mobile text-on-surface uppercase mb-gutter-md" data-design-text-token="display-lg-mobile">Your Transformation <span class="text-primary">Starts Today.</span></h2>
+      <a href="#enquiry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="gold-sheen-btn inline-flex items-center justify-center bg-primary hover:bg-primary-bright text-on-primary font-body font-bold px-gutter-xl py-3.5 rounded-sm uppercase tracking-wider">
+        <span data-design-text-token="label-lg" class="text-label-lg">Join VN Fitness Spot</span>
+      </a>
+    </section>
+
+    <!-- 16. FOOTER WITH PULL-UP ANIMATION -->
+    <footer class="px-page-margin py-gutter-xl bg-surface flex flex-col items-center text-center gap-gutter-md">
+      <!-- Strict Pull-up Bar SVG Animation -->
+      <svg viewBox="0 0 120 64" class="w-24 h-12 text-primary" aria-hidden="true">
+        <rect x="10" y="8" width="100" height="3" rx="1" fill="#FFFFFF"></rect>
+        <g class="pullup-body">
+          <circle cx="60" cy="24" r="5" fill="#F5B800"></circle>
+          <path d="M50 32 L70 32 L67 48 L53 48 Z" fill="#FFFFFF"></path>
+          <line x1="50" y1="32" x2="42" y2="11" stroke="#F5B800" stroke-width="3" stroke-linecap="round"></line>
+          <line x1="70" y1="32" x2="78" y2="11" stroke="#F5B800" stroke-width="3" stroke-linecap="round"></line>
+        </g>
+      </svg>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXAkkOK8qyrTHCRKJ9ITPJzIGuT2S2cAU87fwxxc0eB9FAyy5IE_j1mwYVoZUaisOHbrRPyQmQbQiczl9c5t0JdRIONkB8_TWnh09NspBrtor3mWBKqtRlJYMjOtPArKIf5BRn84RFqKqKc90hS6Bpwa92S4h6GmlpDjmq4hNXKa4KdJ4QU5uIbpWCLm7oQTx2-8zDwBAMpVMO_nRLgeoGNDAV8ylfkwb5QwaAGCPIMIssreZ0iK61Ewg" alt="VN Fitness Spot" class="h-12 w-auto rounded-xs border border-outline-gold" data-stitch-original-src="d5b22010add64669===../../uploads/image-08c57f.png">
+      <div class="flex flex-wrap justify-center gap-gutter-md font-label text-label-sm text-on-surface-variant uppercase">
+        <a href="#about" class="hover:text-primary" data-design-text-token="label-sm">About</a>
+        <a href="#services" class="hover:text-primary" data-design-text-token="label-sm">Services</a>
+        <a href="#pricing" class="hover:text-primary" data-design-text-token="label-sm">Pricing</a>
+        <a href="#contact" class="hover:text-primary" data-design-text-token="label-sm">Contact</a>
+      </div>
+      <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">© VN Fitness Spot · George Town, Chennai</p>
+    </footer>
+  </main>
+
+  <!-- FLOATING MOBILE ACTION BUTTONS (Call Fixed Left + WhatsApp Pulsing Right) -->
+  <a href="tel:+918825785534" aria-label="Call VN Fitness Spot" class="fixed bottom-4 left-4 z-30 inline-flex items-center gap-1.5 bg-surface-container border border-primary text-primary font-label text-label-sm font-bold px-4 py-3 rounded-full shadow-lg uppercase">
+    <span class="material-symbols-outlined text-lg" aria-hidden="true">call</span>
+    <span data-design-text-token="label-sm">Call</span>
+  </a>
+
+  <a href="https://wa.me/918825785534" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-4 right-4 z-30 w-13 h-13 flex items-center justify-center">
+    <span class="wa-pulse absolute inset-0 rounded-full bg-primary"></span>
+    <span class="relative w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg">
+      <span class="material-symbols-outlined text-2xl" aria-hidden="true">chat</span>
+    </span>
+  </a>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" hidden class="fixed inset-0 z-50 bg-surface/95 flex flex-col items-center justify-center p-gutter-md">
+    <button type="button" onclick="closeLightbox()" aria-label="Close lightbox" class="self-end mb-2 w-10 h-10 bg-surface-container border border-primary text-primary rounded-sm flex items-center justify-center">
+      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    </button>
+    <img id="lightbox-img" src alt class="max-w-full max-h-[75vh] object-contain border border-outline-gold rounded-sm">
+    <p id="lightbox-cap" class="font-mono text-mono-sm text-primary mt-3 uppercase"></p>
+  </div>
+
+  <script data-stitch-original-script="22750c6b500a1479===../../images/transform_karthik_before.jpg|||bc5a51f765acefde===../../images/transform_karthik_after.jpg|||3e0144ba0f151a79===../../images/transform_divya_before.jpg|||4cd6dff7934c0def===../../images/transform_divya_after.jpg|||dffcb04b8cd5497c===../../images/transform_mohammed_before.jpg|||19c92b7f87aff5a3===../../images/transform_mohammed_after.jpg">
+    function dismissLoader() {
+      const el = document.getElementById('loading-screen');
+      if (el) { el.style.opacity = '0'; setTimeout(() => { el.hidden = true; }, 400); }
+    }
+    setTimeout(dismissLoader, 1400);
+
+    const menuBtn = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.hidden;
+      mobileMenu.hidden = !isHidden;
+      menuBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+    function closeMenu() { mobileMenu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); }
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      document.getElementById('scroll-progress').style.width = Math.min(100, Math.max(0, pct)) + '%';
+    });
+
+    function toggleTrainer(card) {
+      const bio = card.querySelector('.trainer-bio');
+      bio.hidden = !bio.hidden;
+      bio.classList.toggle('hidden');
+    }
+
+    function selectPlan(val) {
+      const sel = document.getElementById('interest-select');
+      if (sel) sel.value = val;
+    }
+
+    const transforms = [
+      { before: 'https://lh3.googleusercontent.com/aida/ALJJyrBDZAjJyj_FcD17nHsnWC3TZUMVE5uLMn6XUVtN1DohFJfSBH2HKP5Q0a1Q1g_Yv64A1e_xZeQ2cZT5ImalVJPTh9UDs7ZBs39MkATOEcfCOn7GIJNNlV93MJa3XO1tMlI47OPTJmc2mfUV0NzGjNtHO5OlABB5vmSjRltDXnAJJ2wl7xr7YvJJhhviO2rkhThF0m1uOpciInGRCGCofHkJ_LQerf3VpAGNHa9dHgGNII-P44wawAxx4QmrjLZkE4n3EA', after: 'https://lh3.googleusercontent.com/aida/ALJJyrBJlBOFE15dvsvreJnGn7lml5nJWGrivawVqcv0-4XjdwRBVKUY4QzTG-WnQVx8GdWXJxpNsrsAcpQvy6KwbZqOF0xdJ49us4JMxGAmhsVOVOalkLBGW3dmaaq78JJxE04Z2c0axbqoUqvR5arnZOFUHJBpsEXq_8Sjg8_E99fOvvKZpaCntOHpsSgEH8I5hcvsctdlElpy9H86fIXcWhLEdw37QmgVBNVFmAsifbIFTTGugI33eCCrcUwq3ATNVqM', cap: 'Karthik S. · 12 weeks · Lost 9 kg' },
+      { before: 'https://lh3.googleusercontent.com/aida/ALJJyrDvOw12bpIpRy4WcmFIvCtzUVpY7qvB1nUZw62NvLkgS3b-hEP8952l2jk2JtdABR6lmX0zgUr1fAH4Px50HdmbhzfGOXN39eeuBW45_Ik24lBHZKH--KTU5wkS_Y1kjYjF3K2uKUvu0i62p4DqY2_EbJxGefTmvWMNFMyqVgSMNGcTDPJjHmhN30h4ELXA40kWcOm3MszBT_rs582SVEjEBU0SyaGtuGpM_e4-CYxb8bPV4LriTFyuDpsvvjys0Eo', after: 'https://lh3.googleusercontent.com/aida/ALJJyrCWWvkpKOdyxNw_TrB5fanQ3FIsi4LKDbnqAAMrqxFLLSMFnH72MkrkeavkwUwtHOHhaAk22M8dlGVIFexdkE0AOT36lvPZ7jFHB_7UCRSla51jwFPCok96faYgGisnz5FRmfDpWwOfsx643o_Rf8m3JbLrJ4fRgLkN-tx6yilrrGSPjN9uROXbGMIjyKpQJ5D1IL24V18sYHvWA5gx01QLrpcFovTFVcJxyYE_RRkSDQMKLhGdXx5lQgX3ynhw', cap: 'Divya R. · 16 weeks · Lost 11 kg' },
+      { before: 'https://lh3.googleusercontent.com/aida/ALJJyrAk7l29nWJyokjNjqasQkB4OnjsWgh8rEjLaBCrQ6qiamDYqHtjko4j5ZjloWLxFlyEDTVdX3gcgPSAXYidGFAxpvCCv-aLq3B0gtJ4ofeoiuylrCaSYoXg-Rh4O9qvpPTDZK24axgOqMFjjlRapyAr0J2olFk2FW6HDc4ByzT28RcuCK9pftWNT4vw9Mz39YVuR-1T4QSwF_sz8iQT1_KxNyogBIumaY7sM4_VGwhhtIZJB6xkfbJSaa6OUYlMyFPIVn4', after: 'https://lh3.googleusercontent.com/aida/ALJJyrDGK7oeb0fMRKffka7GBTfa_XGjo7oCnB4p3i6LY5zLElbCMnFDI7NdgPIeBPB_FYKC28GPUgBfQAVFjMEWuK5xskVQmRX9TeALINKLouhmNy4-U-fsVmbTkLX6RPaR0pqnv7eET9Izzwu9HT2MbOvndqBtKjsThCtgZeOZ7lzTc_yAxLpxnZWM3hE2gjAGLAkfwVTK589TLf76Tkx3fooaInC3CI6uIFLedyrb7dfkY4kr3Fw_4ZdFrqqlr8mDdhVk', cap: 'Mohammed A. · 20 weeks · Gained 6 kg lean muscle' }
+    ];
+    function setTransform(idx, btn) {
+      const t = transforms[idx];
+      document.getElementById('tf-before-img').src = t.before;
+      document.getElementById('tf-after-img').src = t.after;
+      document.getElementById('tf-caption').textContent = t.cap;
+      document.querySelectorAll('.tf-tab').forEach(b => {
+        b.className = 'tf-tab flex-1 py-2 px-2 rounded-sm font-label text-label-sm uppercase bg-surface-container text-on-surface-variant border border-outline';
+      });
+      btn.className = 'tf-tab flex-1 py-2 px-2 rounded-sm font-label text-label-sm uppercase bg-primary text-on-primary font-bold';
+    }
+    function updateSlider(val) {
+      document.getElementById('tf-before-wrap').style.width = val + '%';
+      document.getElementById('tf-divider').style.left = val + '%';
+    }
+
+    function openLightbox(src, cap) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap;
+      document.getElementById('lightbox').hidden = false;
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').hidden = true;
+    }
+
+    function handleEnquiry(e) {
+      e.preventDefault();
+      document.getElementById('enquiry-form').hidden = true;
+      document.getElementById('enquiry-success').hidden = false;
+    }
+  </script>
+
+
+</body></html>
