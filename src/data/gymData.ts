@@ -824,18 +824,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     alt: 'Harco elliptical, Viva Fitness spin bike, and recumbent cycle in cardio zone',
     caption: 'Cardio & Cycle Row',
   },
-  {
-    id: 'gallery-17',
-    src: '/assets/aistudio/image_7154aaa6.png',
-    alt: 'Main barbell bench floor with twin speakers and wall-mounted sound system inside VN Fitness Spott',
-    caption: 'Sound System & Bench Floor',
-  },
-  {
-    id: 'gallery-18',
-    src: '/assets/aistudio/image_f19d6ceb.png',
-    alt: 'Ventilated gym floor with bright ceiling lights, yellow beams, wide windows, and wall mirrors',
-    caption: 'Bright & Airy Training Hall',
-  },
 ];
 
 export interface TestimonialItem {

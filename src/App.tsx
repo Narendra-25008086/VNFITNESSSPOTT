@@ -243,9 +243,9 @@ export default function App() {
           />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 pt-8 pb-12 md:py-16 lg:py-20">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left Copy & CTAs */}
-              <div className="lg:col-span-7 flex flex-col justify-center gap-6">
+              <div className="lg:col-span-6 flex flex-col justify-center gap-6">
                 <div className="inline-flex items-center gap-2 self-start bg-surface-container/90 border border-outline-gold px-2.5 py-1 rounded-xs -rotate-1 tape-label">
                   <span className="font-mono text-xs text-primary uppercase tracking-wider">
                     {GYM_CONTACT.established}
@@ -303,21 +303,23 @@ export default function App() {
               </div>
 
               {/* Right Realistic Bodybuilder Pose Card */}
-              <div className="lg:col-span-5 flex hero-float">
-                <div className="motion-card relative w-full border border-outline-gold rounded-sm overflow-hidden bg-surface-container lg:rotate-1 flex flex-col">
-                  <GymImage
-                    src={GYM_IMAGES.heroBodybuilder}
-                    alt="VN Fitness Spott athlete performing cable chest flys on the gym floor"
-                    fallbackLabel="VN Fitness Spott"
-                    loading="eager"
-                    className="w-full h-80 sm:h-96 lg:h-full lg:min-h-[420px] object-cover object-top breathe-heavy"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-surface via-surface/80 to-transparent p-4 md:p-5 flex items-end justify-between gap-3">
+              <div className="lg:col-span-6 flex items-center hero-float">
+                <div className="motion-card relative w-full border border-outline-gold rounded-sm overflow-hidden bg-surface-container flex flex-col">
+                  <div className="relative w-full aspect-[1156/534] bg-surface-container-low overflow-hidden">
+                    <GymImage
+                      src={GYM_IMAGES.heroBodybuilder}
+                      alt="VN Fitness Spott athlete performing cable chest flys on the gym floor"
+                      fallbackLabel="VN Fitness Spott"
+                      loading="eager"
+                      className="w-full h-full object-contain object-center"
+                    />
+                  </div>
+                  <div className="border-t border-outline-gold/40 bg-surface-container p-4 md:p-5 flex items-end justify-between gap-3">
                     <div>
                       <span className="font-mono text-xs text-primary uppercase block tracking-wider">
                         Iron Discipline
                       </span>
-                      <span className="font-headline text-[26px] leading-tight text-on-surface uppercase tracking-[0.6px]">
+                      <span className="font-headline text-[24px] md:text-[26px] leading-tight text-on-surface uppercase tracking-[0.6px]">
                         George Town&apos;s Lifting Floor
                       </span>
                     </div>
@@ -686,14 +688,14 @@ export default function App() {
         </footer>
       </main>
 
-      {/* Floating Mobile Action Buttons (Call left + Pulsing WhatsApp right) */}
+      {/* Floating Action Buttons (Call left + Pulsing WhatsApp right) */}
       <a
         href={GYM_CONTACT.phoneHref}
         aria-label="Call VN Fitness Spott"
-        className="lg:hidden fixed bottom-4 left-4 z-30 inline-flex items-center gap-1.5 bg-surface-container border border-primary text-primary font-label text-xs font-bold px-4 py-3 rounded-full shadow-lg uppercase tracking-wider min-h-[44px]"
+        className="fixed bottom-4 left-4 z-30 inline-flex items-center gap-1.5 bg-surface-container hover:bg-primary-container border border-primary text-primary font-label text-xs font-bold px-4 py-3 rounded-full shadow-lg uppercase tracking-wider min-h-[44px] transition-colors"
       >
         <Phone className="w-4 h-4" aria-hidden="true" />
-        <span>Call</span>
+        <span>Call Now</span>
       </a>
 
       <a
