@@ -62,8 +62,8 @@ export function GalleryLightbox() {
                 fallbackLabel={item.caption}
                 className="w-full h-48 sm:h-56 md:h-64 object-cover group-hover:scale-[1.03] transition-transform duration-300"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-surface/90 via-surface/40 to-transparent p-3">
-                <span className="font-mono text-[11px] text-on-surface group-hover:text-primary uppercase tracking-wider transition-colors">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-surface/95 via-surface/60 to-transparent p-3 pt-8">
+                <span className="font-mono text-[11px] font-semibold text-on-surface group-hover:text-primary uppercase tracking-wider transition-colors">
                   {item.caption}
                 </span>
               </div>

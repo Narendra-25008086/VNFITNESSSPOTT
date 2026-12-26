@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   BadgeCheck,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Cog,
   Dumbbell,
   Flame,
@@ -12,7 +14,6 @@ import {
   Music2,
   Phone,
   ShieldCheck,
-  Star,
   UserCheck,
   Utensils,
 } from 'lucide-react';
@@ -25,6 +26,7 @@ import { Header } from './components/Header';
 import { LoadingScreen } from './components/LoadingScreen';
 import { OffersSection } from './components/OffersSection';
 import { PricingSection } from './components/PricingSection';
+import { Reveal } from './components/Reveal';
 import { StatsSection } from './components/StatsSection';
 import { TrainersSection } from './components/TrainersSection';
 import { TransformationSlider } from './components/TransformationSlider';
@@ -33,6 +35,7 @@ import {
   GYM_CONTACT,
   GYM_IMAGES,
   type InterestOption,
+  type ServiceItem,
   SERVICES,
   TESTIMONIALS,
   WHY_CHOOSE_US,
@@ -70,10 +73,112 @@ function PillarIcon({ icon }: { icon: 'precision' | 'verified' | 'flame' }) {
   }
 }
 
+function ServiceCardMedia({ service }: { service: ServiceItem }) {
+  const slides =
+    service.images && service.images.length > 0
+      ? service.images
+      : [{ src: service.image, alt: service.alt }];
+  const [activeIdx, setActiveIdx] = useState(0);
+  const current = slides[activeIdx] ?? slides[0];
+  const hasMultiple = slides.length > 1;
+
+  const goPrev = () =>
+    setActiveIdx((prev) => (prev - 1 + slides.length) % slides.length);
+  const goNext = () =>
+    setActiveIdx((prev) => (prev + 1) % slides.length);
+
+  return (
+    <div className="relative h-64 bg-surface-container-high overflow-hidden">
+      {service.imageFit === 'contain' ? (
+        <>
+          <img
+            src={current.src}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-top blur-md scale-110 opacity-35"
+          />
+          <GymImage
+            src={current.src}
+            alt={current.alt}
+            fallbackLabel={service.title}
+            className="relative w-full h-full object-contain"
+          />
+        </>
+      ) : (
+        <GymImage
+          src={current.src}
+          alt={current.alt}
+          fallbackLabel={service.title}
+          className="w-full h-full object-cover object-top"
+        />
+      )}
+
+      {hasMultiple && (
+        <>
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label={`Previous ${service.title} photo`}
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-sm bg-surface/85 border border-outline hover:border-primary text-on-surface hover:text-primary flex items-center justify-center transition-colors cursor-pointer z-10"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label={`Next ${service.title} photo`}
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-sm bg-surface/85 border border-outline hover:border-primary text-on-surface hover:text-primary flex items-center justify-center transition-colors cursor-pointer z-10"
+          >
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+          <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-surface/80 border border-outline px-2 py-1 rounded-sm z-10">
+            {slides.map((slide, idx) => (
+              <button
+                key={slide.src}
+                type="button"
+                onClick={() => setActiveIdx(idx)}
+                aria-label={`Show ${service.title} photo ${idx + 1}`}
+                aria-current={idx === activeIdx ? 'true' : undefined}
+                className={`w-2 h-2 rounded-full transition-colors cursor-pointer ${
+                  idx === activeIdx
+                    ? 'bg-primary'
+                    : 'bg-on-surface-variant/50 hover:bg-primary/70'
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+
+      <span className="absolute top-3 right-3 bg-surface/90 text-primary p-2 rounded-sm border border-outline-gold z-10">
+        <ServiceIcon icon={service.icon} />
+      </span>
+    </div>
+  );
+}
+
 export default function App() {
   const [selectedInterest, setSelectedInterest] =
-    useState<InterestOption>('Weight Training');
+    useState<InterestOption | ''>('');
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+  const [heroOffset, setHeroOffset] = useState(0);
+
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y < 900) {
+        setHeroOffset(Math.round(y * 0.16));
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleSelectPlan = (planName: string, price: string, interest: InterestOption) => {
     setSelectedInterest(interest);
@@ -116,12 +221,21 @@ export default function App() {
           id="home"
           className="relative overflow-hidden border-b border-outline"
         >
-          <GymImage
-            src={GYM_IMAGES.heroBg}
-            alt="VN Fitness Spott lifting floor in George Town Chennai"
-            fallbackLabel="VN Fitness Spott Floor"
-            loading="eager"
-            className="absolute inset-0 w-full h-full object-cover hero-bg-photo"
+          <div
+            className="absolute inset-0 will-change-transform pointer-events-none"
+            style={{ transform: `translate3d(0, ${heroOffset}px, 0) scale(1.06)` }}
+          >
+            <GymImage
+              src={GYM_IMAGES.heroBg}
+              alt="VN Fitness Spott lifting floor in George Town Chennai"
+              fallbackLabel="VN Fitness Spott Floor"
+              loading="eager"
+              className="w-full h-full object-cover hero-bg-photo"
+            />
+          </div>
+          <div
+            className="ambient-orb pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-primary/15 blur-3xl"
+            aria-hidden="true"
           />
           <div
             className="absolute inset-0 bg-gradient-to-b from-surface/90 via-surface/75 to-surface"
@@ -189,8 +303,8 @@ export default function App() {
               </div>
 
               {/* Right Realistic Bodybuilder Pose Card */}
-              <div className="lg:col-span-5 flex">
-                <div className="relative w-full border border-outline-gold rounded-sm overflow-hidden bg-surface-container lg:rotate-1 flex flex-col">
+              <div className="lg:col-span-5 flex hero-float">
+                <div className="motion-card relative w-full border border-outline-gold rounded-sm overflow-hidden bg-surface-container lg:rotate-1 flex flex-col">
                   <GymImage
                     src={GYM_IMAGES.heroBodybuilder}
                     alt="VN Fitness Spott athlete performing cable chest flys on the gym floor"
@@ -217,8 +331,38 @@ export default function App() {
           </div>
         </section>
 
+        {/* Infinite Athletic Marquee Strip */}
+        <div
+          aria-hidden="true"
+          className="marquee-wrapper border-b border-outline bg-primary text-on-primary overflow-hidden py-2.5 select-none"
+        >
+          <div className="marquee-track font-headline text-lg sm:text-xl tracking-[2px] uppercase">
+            {[0, 1].map((dup) => (
+              <div key={dup} className="flex items-center shrink-0">
+                {[
+                  'Weight Training',
+                  'Cardio Zone',
+                  'Personal Coaching',
+                  'Diet & Nutrition',
+                  'Ladies Only Batch',
+                  'Affordable Supplements',
+                  'Open 7 Days',
+                  'Near Mannady Metro',
+                ].map((label) => (
+                  <span key={`${dup}-${label}`} className="inline-flex items-center whitespace-nowrap">
+                    <span className="px-5">{label}</span>
+                    <span className="opacity-60">•</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* 4. Stats Section */}
-        <StatsSection />
+        <Reveal>
+          <StatsSection />
+        </Reveal>
 
         {/* 5. Services Section (4 Cards) */}
         <section
@@ -227,7 +371,7 @@ export default function App() {
           className="border-b border-outline"
         >
           <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20">
-            <div className="mb-8">
+            <Reveal className="mb-8">
               <h2
                 id="services-heading"
                 className="font-headline text-[30px] md:text-[42px] leading-tight text-on-surface uppercase tracking-[0.8px]"
@@ -237,65 +381,37 @@ export default function App() {
               <p className="font-body text-sm md:text-base text-on-surface-variant mt-1">
                 Built for serious strength, conditioning, and real-world fat loss.
               </p>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-              {SERVICES.map((service) => (
-                <article
-                  key={service.id}
-                  className="bg-surface-container border border-outline hover:border-outline-gold rounded-sm overflow-hidden flex flex-col transition-colors"
-                >
-                  <div className="relative h-64 bg-surface-container-high overflow-hidden">
-                    {service.imageFit === 'contain' ? (
-                      <>
-                        <img
-                          src={service.image}
-                          alt=""
-                          aria-hidden="true"
-                          className="absolute inset-0 w-full h-full object-cover object-top blur-md scale-110 opacity-35"
-                        />
-                        <GymImage
-                          src={service.image}
-                          alt={service.alt}
-                          fallbackLabel={service.title}
-                          className="relative w-full h-full object-contain"
-                        />
-                      </>
-                    ) : (
-                      <GymImage
-                        src={service.image}
-                        alt={service.alt}
-                        fallbackLabel={service.title}
-                        className="w-full h-full object-cover object-top"
-                      />
-                    )}
-                    <span className="absolute top-3 right-3 bg-surface/90 text-primary p-2 rounded-sm border border-outline-gold z-10">
-                      <ServiceIcon icon={service.icon} />
-                    </span>
-                  </div>
-                  <div className="p-4 md:p-5 flex-1 flex flex-col justify-between gap-4">
-                    <div>
-                      <h3 className="font-headline text-[26px] leading-tight text-on-surface uppercase tracking-[0.6px]">
-                        {service.title}
-                      </h3>
-                      <p className="font-body text-sm text-on-surface-variant mt-1.5 leading-relaxed">
-                        {service.description}
-                      </p>
-                      {service.tagline && (
-                        <p className="font-mono text-xs text-primary font-bold mt-2">
-                          {service.tagline}
+              {SERVICES.map((service, idx) => (
+                <Reveal key={service.id} delay={idx * 65} className="flex">
+                  <article className="motion-card w-full bg-surface-container border border-outline hover:border-outline-gold rounded-sm overflow-hidden flex flex-col">
+                    <ServiceCardMedia service={service} />
+                    <div className="p-4 md:p-5 flex-1 flex flex-col justify-between gap-4">
+                      <div>
+                        <h3 className="font-headline text-[26px] leading-tight text-on-surface uppercase tracking-[0.6px]">
+                          {service.title}
+                        </h3>
+                        <p className="font-body text-sm text-on-surface-variant mt-1.5 leading-relaxed">
+                          {service.description}
                         </p>
-                      )}
+                        {service.tagline && (
+                          <p className="font-mono text-xs text-primary font-bold mt-2">
+                            {service.tagline}
+                          </p>
+                        )}
+                      </div>
+                      <a
+                        href="#enquiry"
+                        onClick={() => handleSelectService(service.interestValue)}
+                        className="font-mono text-xs text-primary hover:text-primary-bright uppercase tracking-wider inline-flex items-center gap-1 transition-colors"
+                      >
+                        Enquire for this →
+                      </a>
                     </div>
-                    <a
-                      href="#enquiry"
-                      onClick={() => handleSelectService(service.interestValue)}
-                      className="font-mono text-xs text-primary hover:text-primary-bright uppercase tracking-wider inline-flex items-center gap-1 transition-colors"
-                    >
-                      Enquire for this →
-                    </a>
-                  </div>
-                </article>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -309,10 +425,10 @@ export default function App() {
         >
           <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-6">
-                <div className="relative bg-surface-container p-2 border border-outline-gold rounded-sm -rotate-1">
+              <Reveal direction="left" className="lg:col-span-6">
+                <div className="motion-card relative bg-surface-container p-2 border border-outline-gold rounded-sm -rotate-1">
                   <span className="absolute -top-3 left-4 z-10 bg-primary text-on-primary font-mono text-xs font-bold px-2.5 py-0.5 rounded-xs uppercase tape-label">
-                    Since 2017
+                    Since 2020
                   </span>
                   <div className="relative w-full h-44 sm:h-52 lg:h-60 bg-surface-container-high overflow-hidden rounded-xs">
                     <img
@@ -324,14 +440,14 @@ export default function App() {
                     <GymImage
                       src={GYM_IMAGES.aboutFloor}
                       alt="VN Fitness Spott storefront signboard in George Town, Chennai"
-                      fallbackLabel="Since 2017"
+                      fallbackLabel="Since 2020"
                       className="relative w-full h-full object-contain brightness-120 contrast-105"
                     />
                   </div>
                 </div>
-              </div>
+              </Reveal>
 
-              <div className="lg:col-span-6 flex flex-col gap-6">
+              <Reveal direction="right" delay={90} className="lg:col-span-6 flex flex-col gap-6">
                 <div>
                   <h2
                     id="about-heading"
@@ -340,7 +456,7 @@ export default function App() {
                     Built By <span className="text-primary">Stubbornness</span>
                   </h2>
                   <p className="font-body text-sm md:text-base text-on-surface-variant mt-2.5 text-pretty leading-relaxed">
-                    Started in 2017 with six machines and a lot of stubbornness. Today VN
+                    Started in 2020 with six machines and a lot of stubbornness. Today VN
                     Fitness Spott is the heart of George Town&apos;s lifting crowd. No fancy
                     talk, no pressure. Just good equipment, honest coaching, and people who
                     push each other.
@@ -351,7 +467,7 @@ export default function App() {
                   {ABOUT_PILLARS.map((pillar) => (
                     <div
                       key={pillar.id}
-                      className="flex items-center gap-3 bg-surface-container border border-outline p-3.5 rounded-sm"
+                      className="motion-card flex items-center gap-3 bg-surface-container border border-outline hover:border-outline-gold p-3.5 rounded-sm"
                     >
                       <PillarIcon icon={pillar.icon} />
                       <span className="font-title text-sm md:text-base font-semibold text-on-surface">
@@ -360,7 +476,7 @@ export default function App() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -371,43 +487,56 @@ export default function App() {
           className="border-b border-outline"
         >
           <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16">
-            <h2
-              id="why-heading"
-              className="font-headline text-[30px] md:text-[42px] leading-tight text-on-surface uppercase tracking-[0.8px] mb-5 md:mb-6"
-            >
-              Why Lifters <span className="text-primary">Stay Here</span>
-            </h2>
+            <Reveal>
+              <h2
+                id="why-heading"
+                className="font-headline text-[30px] md:text-[42px] leading-tight text-on-surface uppercase tracking-[0.8px] mb-5 md:mb-6"
+              >
+                Why Lifters <span className="text-primary">Stay Here</span>
+              </h2>
+            </Reveal>
             <div className="flex flex-wrap gap-2.5 md:gap-3">
-              {WHY_CHOOSE_US.map((item) => (
-                <div
-                  key={item}
-                  className="inline-flex items-center gap-2 bg-surface-container border border-outline-gold px-3.5 py-2.5 rounded-sm font-label text-xs md:text-sm font-semibold text-on-surface"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
-                  <span>{item}</span>
-                </div>
+              {WHY_CHOOSE_US.map((item, idx) => (
+                <Reveal key={item} direction="scale" delay={idx * 55}>
+                  <div className="motion-card inline-flex items-center gap-2 bg-surface-container border border-outline-gold px-3.5 py-2.5 rounded-sm font-label text-xs md:text-sm font-semibold text-on-surface">
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                    <span>{item}</span>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
 
         {/* 8. Trainers Section */}
-        <TrainersSection />
+        <Reveal>
+          <TrainersSection />
+        </Reveal>
 
         {/* 9. Pricing Section */}
-        <PricingSection onSelectPlan={handleSelectPlan} />
+        <Reveal>
+          <PricingSection onSelectPlan={handleSelectPlan} />
+        </Reveal>
 
         {/* 9b. Offers Section */}
-        <OffersSection />
+        <Reveal>
+          <OffersSection onSelectPlan={handleSelectPlan} />
+        </Reveal>
 
         {/* 10. Transformations Slider */}
-        <TransformationSlider />
+        <Reveal>
+          <TransformationSlider />
+        </Reveal>
 
         {/* 10b. Champions of Our Gym */}
-        <ChampionsSection />
+        <Reveal>
+          <ChampionsSection />
+        </Reveal>
 
         {/* 11. Gallery & Lightbox */}
-        <GalleryLightbox />
+        <Reveal>
+          <GalleryLightbox />
+        </Reveal>
 
         {/* 12. Testimonials */}
         <section
@@ -416,54 +545,45 @@ export default function App() {
           className="border-b border-outline"
         >
           <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20">
-            <h2
-              id="testimonials-heading"
-              className="font-headline text-[30px] md:text-[42px] leading-tight text-on-surface uppercase tracking-[0.8px] mb-6 md:mb-8"
-            >
-              Member <span className="text-primary">Words</span>
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-              {TESTIMONIALS.map((item) => (
-                <blockquote
-                  key={item.id}
-                  className="bg-surface-container border border-outline p-5 rounded-sm flex flex-col justify-between gap-4"
-                >
-                  <div>
-                    <div
-                      className="flex gap-1 text-primary mb-3"
-                      aria-label={`${item.rating} out of 5 stars`}
-                    >
-                      {Array.from({ length: item.rating }).map((_, idx) => (
-                        <Star
-                          key={idx}
-                          className="w-4 h-4 fill-primary text-primary"
-                          aria-hidden="true"
-                        />
-                      ))}
-                    </div>
-                    <p className="font-body text-sm md:text-base text-on-surface text-pretty leading-relaxed">
+            <Reveal>
+              <h2
+                id="testimonials-heading"
+                className="font-headline text-[30px] md:text-[42px] leading-tight text-on-surface uppercase tracking-[0.8px] mb-6 md:mb-8"
+              >
+                Member <span className="text-primary">Words</span>
+              </h2>
+            </Reveal>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              {TESTIMONIALS.map((item, idx) => (
+                <Reveal key={item.id} delay={idx * 45} className="flex">
+                  <blockquote className="motion-card w-full bg-surface-container border border-outline hover:border-primary/60 p-4 rounded-sm flex flex-col gap-2">
+                    <footer className="font-mono text-xs font-bold text-primary uppercase tracking-wider">
+                      {item.author}
+                    </footer>
+                    <p className="font-body text-sm text-on-surface text-pretty leading-relaxed">
                       &ldquo;{item.quote}&rdquo;
                     </p>
-                  </div>
-                  <footer className="font-mono text-xs text-primary">
-                    — {item.author}
-                  </footer>
-                </blockquote>
+                  </blockquote>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
 
         {/* 13. Enquiry Form */}
-        <EnquiryForm
-          selectedInterest={selectedInterest}
-          selectedPlan={selectedPlan}
-          onInterestChange={setSelectedInterest}
-          onClearPlan={() => setSelectedPlan(null)}
-        />
+        <Reveal>
+          <EnquiryForm
+            selectedInterest={selectedInterest}
+            selectedPlan={selectedPlan}
+            onInterestChange={setSelectedInterest}
+            onClearPlan={() => setSelectedPlan(null)}
+          />
+        </Reveal>
 
         {/* 14. Contact & Location */}
-        <ContactSection />
+        <Reveal>
+          <ContactSection />
+        </Reveal>
 
         {/* 15. Final Banner */}
         <section className="bg-surface-container border-b border-outline">
@@ -538,22 +658,24 @@ export default function App() {
               </a>
             </nav>
 
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="flex items-center justify-center gap-3">
               <a
                 href={GYM_CONTACT.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-mono text-xs text-primary hover:text-primary-bright border border-outline-gold hover:border-primary px-3.5 py-2 rounded-sm transition-colors"
+                aria-label="Instagram VN Fitness Spott"
+                title="Instagram"
+                className="inline-flex items-center justify-center w-11 h-11 text-primary hover:bg-primary hover:text-on-primary bg-surface-container border border-outline-gold hover:border-primary rounded-sm transition-colors"
               >
-                <Instagram className="w-4 h-4" aria-hidden="true" />
-                <span>{GYM_CONTACT.instagramHandle}</span>
+                <Instagram className="w-5 h-5" aria-hidden="true" />
               </a>
               <a
                 href={GYM_CONTACT.emailHref}
-                className="inline-flex items-center gap-2 font-mono text-xs text-primary hover:text-primary-bright border border-outline-gold hover:border-primary px-3.5 py-2 rounded-sm transition-colors"
+                aria-label="Email VN Fitness Spott"
+                title="Email"
+                className="inline-flex items-center justify-center w-11 h-11 text-primary hover:bg-primary hover:text-on-primary bg-surface-container border border-outline-gold hover:border-primary rounded-sm transition-colors"
               >
-                <Mail className="w-4 h-4" aria-hidden="true" />
-                <span>{GYM_CONTACT.email}</span>
+                <Mail className="w-5 h-5" aria-hidden="true" />
               </a>
             </div>
 

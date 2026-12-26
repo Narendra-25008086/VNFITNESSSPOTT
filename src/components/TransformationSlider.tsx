@@ -34,42 +34,40 @@ export function TransformationSlider() {
           </p>
         </div>
 
-        {/* Member Selector Tabs: 2 Rows (Row 1: 01–05, Row 2: 06–10) */}
-        <div className="overflow-x-auto pb-1 mb-6 md:mb-8">
-          <div
-            role="tablist"
-            aria-label="Member transformations"
-            className="grid grid-cols-5 gap-2 md:gap-2.5 min-w-[440px] sm:min-w-0"
-          >
-            {TRANSFORMATIONS.map((item, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => handleSelectMember(idx)}
-                  className={`py-2.5 px-2.5 md:px-3 rounded-sm cursor-pointer transition-colors min-h-[54px] flex flex-col items-center justify-center text-center ${
-                    isActive
-                      ? 'bg-primary text-on-primary font-bold'
-                      : 'bg-surface-container text-on-surface-variant border border-outline hover:border-primary hover:text-on-surface'
+        {/* Member Selector Tabs: 5×2 rows on mobile (no overflow), 2×5 rows on tablet/desktop */}
+        <div
+          role="tablist"
+          aria-label="Member transformations"
+          className="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-2.5 mb-6 md:mb-8"
+        >
+          {TRANSFORMATIONS.map((item, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleSelectMember(idx)}
+                className={`py-2.5 px-2 md:px-3 rounded-sm cursor-pointer transition-colors min-h-[54px] flex flex-col items-center justify-center text-center min-w-0 ${
+                  isActive
+                    ? 'bg-primary text-on-primary font-bold'
+                    : 'bg-surface-container text-on-surface-variant border border-outline hover:border-primary hover:text-on-surface'
+                }`}
+              >
+                <span className="font-label text-[11px] sm:text-xs uppercase tracking-wider whitespace-nowrap">
+                  {item.name}
+                </span>
+                <span
+                  className={`font-mono text-[10px] md:text-[11px] mt-0.5 whitespace-nowrap tabular-nums ${
+                    isActive ? 'text-on-primary/90' : 'text-primary'
                   }`}
                 >
-                  <span className="font-label text-xs uppercase tracking-wider whitespace-nowrap">
-                    {item.name}
-                  </span>
-                  <span
-                    className={`font-mono text-[10px] md:text-[11px] mt-0.5 whitespace-nowrap ${
-                      isActive ? 'text-on-primary/85' : 'text-primary'
-                    }`}
-                  >
-                    {item.beforeWeight} → {item.afterWeight}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                  {item.beforeWeight} → {item.afterWeight}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         <div className="lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center">
@@ -93,7 +91,7 @@ export function TransformationSlider() {
 
           {/* Responsive Before / After Comparison Slider */}
           <div className="lg:col-span-8">
-            <div className="relative w-full h-[400px] sm:h-[460px] md:h-[500px] rounded-sm overflow-hidden border border-outline-gold bg-surface-container-high select-none">
+            <div className="relative w-full h-[340px] sm:h-[460px] md:h-[500px] rounded-sm overflow-hidden border border-outline-gold bg-surface-container-high select-none">
               {/* After Layer (Full Background) */}
               <div className="absolute inset-0 bg-surface-container-high">
                 <img
@@ -137,7 +135,7 @@ export function TransformationSlider() {
                 style={{ left: `${position}%` }}
                 aria-hidden="true"
               >
-                <div className="w-8 h-8 -ml-4 rounded-full bg-primary text-on-primary flex items-center justify-center absolute top-1/2 -translate-y-1/2 shadow-lg">
+                <div className="w-9 h-9 -ml-[18px] rounded-full bg-primary text-on-primary flex items-center justify-center absolute top-1/2 -translate-y-1/2 shadow-lg">
                   <ArrowLeftRight className="w-4 h-4" />
                 </div>
               </div>
@@ -150,14 +148,14 @@ export function TransformationSlider() {
                 value={position}
                 onChange={(e) => setPosition(Number(e.target.value))}
                 aria-label={`Before and after comparison slider for ${current.name}`}
-                className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20"
+                className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize touch-pan-y z-20"
               />
 
               {/* Corner Labels */}
-              <span className="absolute top-3 left-3 z-10 bg-surface/90 border border-outline text-on-surface font-mono text-[11px] font-bold px-2.5 py-1 rounded-xs pointer-events-none">
+              <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 bg-surface/90 border border-outline text-on-surface font-mono text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-1 rounded-xs pointer-events-none whitespace-nowrap">
                 BEFORE · {current.beforeWeight.toUpperCase()}
               </span>
-              <span className="absolute top-3 right-3 z-10 bg-primary text-on-primary font-mono text-[11px] font-bold px-2.5 py-1 rounded-xs pointer-events-none">
+              <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 bg-primary text-on-primary font-mono text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-1 rounded-xs pointer-events-none whitespace-nowrap">
                 AFTER · {current.afterWeight.toUpperCase()}
               </span>
             </div>

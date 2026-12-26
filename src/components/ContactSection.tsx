@@ -1,4 +1,4 @@
-import { ExternalLink, Instagram, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { GYM_CONTACT } from '../data/gymData';
 
 export function ContactSection() {
@@ -62,17 +62,6 @@ export function ContactSection() {
                     </a>
                   </div>
                   <p className="font-mono text-xs text-on-surface-variant mt-1.5">
-                    Instagram:{' '}
-                    <a
-                      href={GYM_CONTACT.instagramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary hover:underline"
-                    >
-                      {GYM_CONTACT.instagramHandle}
-                    </a>
-                  </p>
-                  <p className="font-mono text-xs text-on-surface-variant mt-1.5">
                     Email:{' '}
                     <a
                       href={GYM_CONTACT.emailHref}
@@ -90,15 +79,15 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* 4-Button Action Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 md:gap-3">
+            {/* 3-Button Action Strip */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 md:gap-3">
               <a
                 href={GYM_CONTACT.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 bg-surface-container border border-outline hover:border-primary text-on-surface font-label text-xs font-semibold py-3.5 px-2 rounded-sm text-center uppercase tracking-wider transition-colors min-h-[44px]"
               >
-                <ExternalLink className="w-3.5 h-3.5 hidden sm:inline" aria-hidden="true" />
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 Directions
               </a>
               <a
@@ -107,24 +96,15 @@ export function ContactSection() {
                 rel="noopener noreferrer"
                 className="gold-sheen-btn inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-bright text-on-primary font-label text-xs font-bold py-3.5 px-2 rounded-sm text-center uppercase tracking-wider transition-colors min-h-[44px]"
               >
-                <MessageCircle className="w-3.5 h-3.5 hidden sm:inline" aria-hidden="true" />
+                <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                 WhatsApp
               </a>
               <a
                 href={GYM_CONTACT.phoneHref}
                 className="inline-flex items-center justify-center gap-1.5 bg-surface-container border border-primary hover:bg-primary-container text-primary font-label text-xs font-bold py-3.5 px-2 rounded-sm text-center uppercase tracking-wider transition-colors min-h-[44px]"
               >
-                <Phone className="w-3.5 h-3.5 hidden sm:inline" aria-hidden="true" />
+                <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                 Call Now
-              </a>
-              <a
-                href={GYM_CONTACT.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 bg-surface-container border border-outline-gold hover:border-primary hover:text-primary text-on-surface font-label text-xs font-semibold py-3.5 px-2 rounded-sm text-center uppercase tracking-wider transition-colors min-h-[44px]"
-              >
-                <Instagram className="w-3.5 h-3.5 hidden sm:inline" aria-hidden="true" />
-                Instagram
               </a>
             </div>
           </div>

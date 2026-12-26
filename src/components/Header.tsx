@@ -114,7 +114,7 @@ export function Header() {
           {/* Desktop Navigation Links (xl+ avoids crowding on tablets/small laptops) */}
           <nav
             aria-label="Primary navigation"
-            className="hidden xl:flex items-center gap-6"
+            className="hidden xl:flex items-center gap-5"
           >
             {NAV_ITEMS.filter((item) => item.label !== 'Home').map((item) => (
               <a

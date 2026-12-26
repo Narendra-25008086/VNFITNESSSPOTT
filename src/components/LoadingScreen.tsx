@@ -48,14 +48,18 @@ export function LoadingScreen({ onDismissed }: LoadingScreenProps) {
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <div className="w-56 flex flex-col items-center gap-4">
+      <div className="w-full max-w-xs sm:max-w-sm flex flex-col items-center gap-4 text-center">
         <GymImage
           src="/assets/aistudio/image_b6428a85.png"
-          alt="VN Fitness Spott Logo"
-          fallbackLabel="VN Fitness Spott"
+          alt="VN Fitness Spott emblem"
+          fallbackLabel="VN"
           loading="eager"
-          className="w-32 h-32 rounded-sm border border-outline-gold object-contain"
+          className="w-24 h-24 sm:w-28 sm:h-28 rounded-sm border-2 border-outline-gold object-contain shadow-lg bg-surface-container"
         />
+
+        <h1 className="font-headline text-[38px] sm:text-[46px] leading-none text-on-surface uppercase tracking-[1.2px] font-bold">
+          VN Fitness <span className="text-primary">Spott</span>
+        </h1>
 
         <svg viewBox="0 0 120 70" className="w-28 h-16 text-primary" aria-hidden="true">
           <g className="deadlift-bar">

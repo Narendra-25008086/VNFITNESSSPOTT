@@ -3,20 +3,21 @@ export const GYM_CONTACT = {
   locationShort: 'George Town',
   landmark: 'Near Mannady Metro',
   address: '#179. Prakasam Salai, 2 Floor. Broadway, Chennai - 600 001',
-  phoneDisplay: '+91 89395 85960',
-  phoneHref: 'tel:+918939585960',
-  whatsappNumber: '918939585960',
+  phoneDisplay: '+91 74010 87151',
+  phoneHref: 'tel:+917401087151',
+  whatsappNumber: '917401087151',
   whatsappDefaultUrl:
-    'https://wa.me/918939585960?text=Hi%20VN%20Fitness%20Spott%2C%20I%20want%20to%20enquire%20about%20membership%20and%20gym%20timings.',
+    'https://wa.me/917401087151?text=Hi%20VN%20Fitness%20Spott%2C%20I%20want%20to%20enquire%20about%20membership%20and%20gym%20timings.',
   whatsappOffersUrl:
-    'https://wa.me/918939585960?text=Hi%20VN%20Fitness%20Spott%2C%20please%20notify%20me%20when%20your%20next%20special%20offer%20or%20seasonal%20deal%20goes%20live.',
+    'https://wa.me/917401087151?text=Hi%20VN%20Fitness%20Spott%2C%20I%20want%20to%20claim%20the%20Christmas%20Special%20Offer%20(Dec%2025%20%E2%80%93%2029).%20Please%20share%20details.',
+  whatsappOffersNotifyUrl:
+    'https://wa.me/917401087151?text=Hi%20VN%20Fitness%20Spott%2C%20please%20notify%20me%20when%20your%20next%20special%20offer%20goes%20live!',
   whatsappVisitUrl:
-    'https://wa.me/918939585960?text=Hi%20VN%20Fitness%20Spott%2C%20I%27d%20like%20to%20visit%20the%20gym%20near%20Mannady%20Metro.%20Please%20share%20location%20details%20and%20open%20timings.',
+    'https://wa.me/917401087151?text=Hi%20VN%20Fitness%20Spott%2C%20I%27d%20like%20to%20visit%20the%20gym%20near%20Mannady%20Metro.%20Please%20share%20location%20details%20and%20open%20timings.',
   whatsappContactUrl:
-    'https://wa.me/918939585960?text=Hi%20VN%20Fitness%20Spott%2C%20I%20have%20a%20question%20about%20joining%20your%20gym.%20Please%20get%20back%20to%20me.',
+    'https://wa.me/917401087151?text=Hi%20VN%20Fitness%20Spott%2C%20I%20have%20a%20question%20about%20joining%20your%20gym.%20Please%20get%20back%20to%20me.',
   whatsappFloatingUrl:
-    'https://wa.me/918939585960?text=Hi%20VN%20Fitness%20Spott%2C%20I%20just%20visited%20your%20website%20and%20would%20like%20quick%20info%20about%20joining.',
-  whatsappShortUrl: 'https://wa.me/918939585960',
+    'https://wa.me/917401087151?text=Hi%20VN%20Fitness%20Spott%2C%20I%20just%20visited%20your%20website%20and%20would%20like%20quick%20info%20about%20joining.',
   mapsUrl: 'https://maps.app.goo.gl/8Rpb33aLTjQRUsgR8?g_st=ac',
   instagramUrl:
     'https://www.instagram.com/army__fitness_instructor?utm_source=qr&cnvx=aWZsb2w5NGdyeDdh',
@@ -27,7 +28,7 @@ export const GYM_CONTACT = {
   ladiesTimings: 'Ladies Only: 11:00 AM – 3:30 PM',
   sundayTimings: 'Sunday: 6:00 AM – 10:00 AM only',
   hoursShort: '7 DAYS OPEN',
-  established: 'EST. 2017 · MANNADY METRO',
+  established: 'EST. 2020 · MANNADY METRO',
 };
 
 export const GYM_IMAGES = {
@@ -51,6 +52,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Trainers', href: '#trainers' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'Gallery', href: '#gallery' },
+  { label: 'Admission', href: '#enquiry' },
   { label: 'Contact', href: '#contact', accent: true },
 ];
 
@@ -60,7 +62,7 @@ export const HIGHLIGHT_MENU_ITEMS: NavItem[] = [
   { label: 'Champions of Our Gym', href: '#champions' },
   { label: 'Real Transformations', href: '#transformations' },
   { label: 'Member Words', href: '#testimonials' },
-  { label: 'Start Your Trial', href: '#enquiry', accent: true },
+  { label: 'Start Your Admission', href: '#enquiry', accent: true },
 ];
 
 export interface StatItem {
@@ -73,7 +75,7 @@ export interface StatItem {
 
 export const STATS: StatItem[] = [
   { id: 'members', target: 105, suffix: '+', label: 'Active Members' },
-  { id: 'trainers', target: 3, suffix: '', label: 'Experienced Trainers' },
+  { id: 'trainers', target: 2, suffix: '+', label: 'Experienced Trainers' },
   { id: 'years', target: 6, suffix: '+', label: 'Years in George Town' },
   { id: 'days', displayText: '7 DAYS', label: 'Open Every Week' },
 ];
@@ -95,6 +97,7 @@ export interface ServiceItem {
   imageFit?: 'cover' | 'contain';
   icon: 'dumbbell' | 'run' | 'coach' | 'nutrition' | 'supplements' | 'music';
   interestValue: InterestOption;
+  images?: { src: string; alt: string }[];
 }
 
 export const SERVICES: ServiceItem[] = [
@@ -114,8 +117,8 @@ export const SERVICES: ServiceItem[] = [
     title: 'Cardio Zone',
     description:
       'Treadmills, cross trainers, spin bikes, and rowers for stamina and conditioning.',
-    image: '/src/assets/images/cardio_zone_1797959961409.jpg',
-    alt: 'Modern cardio zone with treadmills, ellipticals, and spin bikes under warm gold lighting',
+    image: '/assets/aistudio/image_d57d785e.png',
+    alt: 'VN Fitness Spott cardio zone with Harco elliptical, Viva Fitness spin bike, and recumbent cycle',
     icon: 'run',
     interestValue: 'Cardio',
   },
@@ -135,9 +138,8 @@ export const SERVICES: ServiceItem[] = [
     title: 'Diet & Nutrition',
     description:
       'Budget-friendly genuine supplements, personalized meal plans, and practical everyday coaching.',
-    image: '/assets/aistudio/image_4b3aafe4.png',
-    alt: 'VN Fitness Spott personalized diet and nutrition plans poster',
-    imageFit: 'contain',
+    image: '/assets/aistudio/image_8719f16c.png',
+    alt: 'Athlete holding a water bottle and a healthy meal bowl with salmon, boiled eggs, avocado, and greens',
     icon: 'nutrition',
     interestValue: 'Diet Plan',
   },
@@ -151,6 +153,16 @@ export const SERVICES: ServiceItem[] = [
     imageFit: 'contain',
     icon: 'supplements',
     interestValue: 'Affordable Supplements',
+    images: [
+      {
+        src: '/assets/aistudio/image_3674dc79.png',
+        alt: 'Genuine sealed gym supplements including multivitamin, BCAA, whey protein, and mass gainer',
+      },
+      {
+        src: '/assets/aistudio/image_ef9f42d7.png',
+        alt: 'Revitalize Mass Gainer and Mexico Nutrition Jumbo Weight Gainer chocolate flavour tubs',
+      },
+    ],
   },
   {
     id: 'music-vibes',
@@ -158,8 +170,8 @@ export const SERVICES: ServiceItem[] = [
     description:
       'High-energy sessions with motivating beats and a positive atmosphere — enjoy every rep and build strength while having fun.',
     tagline: 'Train Hard. Feel the Beat. Get Stronger!',
-    image: '/src/assets/images/music_vibes_training_1797959964188.jpg',
-    alt: 'Athletes training with high energy under warm gold lighting and studio speakers',
+    image: '/assets/aistudio/image_7154aaa6.png',
+    alt: 'VN Fitness Spott training floor featuring powerful twin floor speakers, wall speakers, and barbell benches',
     icon: 'music',
     interestValue: 'Weight Training',
   },
@@ -218,22 +230,6 @@ export const TRAINERS: TrainerItem[] = [
     experience: 'Mr. Tamil Nadu Top 5',
     image: '/assets/aistudio/image_2db15390.png',
     alt: 'Santhakumar — Master Fitness Trainer',
-  },
-  {
-    id: 'rocky',
-    name: 'Rocky',
-    role: 'Master Fitness Trainer',
-    bio: 'Dedicated to professional fitness training, building consistency and performance for every member.',
-    highlights: [
-      'Dedicated to professional fitness training',
-      'Focused on improving strength, fitness and performance',
-      'Motivates members to stay consistent and achieve their goals',
-    ],
-    motto: 'TRAIN HARD • STAY CONSISTENT • GET STRONGER',
-    certification: 'Master Fitness Trainer',
-    experience: 'Strength & Performance',
-    image: '/src/assets/images/coach_rocky_1797960702942.jpg',
-    alt: 'Rocky — Master Fitness Trainer',
   },
 ];
 
@@ -718,9 +714,9 @@ export const CHAMPIONS: ChampionItem[] = [
     alt: 'Coach with member posing on the VN Fitness Spott floor',
   },
   {
-    id: 'champion-24',
-    src: '/assets/aistudio/image_f3524fdc.png',
-    alt: 'Coach celebrating gym member bicep flex in front of transformation wall',
+    id: 'champion-25',
+    src: '/assets/aistudio/image_6a0f0950.png',
+    alt: 'Champion flexing most muscular pose in the green turf training zone',
   },
 ];
 
@@ -734,27 +730,111 @@ export interface GalleryItem {
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gallery-1',
-    src: '/src/assets/images/gallery_chalk_barbell_1797993550672.jpg',
-    alt: 'Chalk-dusted hands gripping steel barbell',
-    caption: 'Chalk & Heavy Barbell',
+    src: '/assets/aistudio/image_fb38304a.png',
+    alt: 'Heavy rubber hex dumbbell rack along the mirror wall on the green gym floor',
+    caption: 'Heavy Dumbbell Rack',
   },
   {
     id: 'gallery-2',
-    src: '/src/assets/images/gallery_dumbbell_rack_1797993551660.jpg',
-    alt: 'Worn iron dumbbells on rack',
-    caption: 'Iron Dumbbell Rack',
+    src: '/assets/aistudio/image_ea1aa6ed.png',
+    alt: 'Three-tier rack of steel chrome dumbbells inside VN Fitness Spott',
+    caption: 'Chrome Dumbbells',
   },
   {
     id: 'gallery-3',
-    src: '/src/assets/images/gallery_lifting_crowd_1797993550838.jpg',
-    alt: 'Members training on the gym floor',
-    caption: 'Evening Lifting Crowd',
+    src: '/assets/aistudio/image_aea5a718.png',
+    alt: 'Yellow lat pulldown cable machine with attachments and wall mirror',
+    caption: 'Lat Pulldown Station',
   },
   {
     id: 'gallery-4',
-    src: '/src/assets/images/gallery_squat_rack_1797993551267.jpg',
-    alt: 'Squat rack loaded with iron plates',
-    caption: 'Power Squat Rack',
+    src: '/assets/aistudio/image_917e90e9.png',
+    alt: 'Power squat cage, leg extension bench, and yellow plate-loaded machine',
+    caption: 'Power Cage & Leg Zone',
+  },
+  {
+    id: 'gallery-5',
+    src: '/assets/aistudio/image_6dabfd6c.png',
+    alt: 'Plate-loaded chest and shoulder press machines beside the punching bag',
+    caption: 'Press & Bag Area',
+  },
+  {
+    id: 'gallery-6',
+    src: '/assets/aistudio/image_379aa5a9.png',
+    alt: 'Yellow seated calf raise machine with weight plates beside the front desk',
+    caption: 'Seated Calf Machine',
+  },
+  {
+    id: 'gallery-7',
+    src: '/assets/aistudio/image_3b9b994c.png',
+    alt: 'Smith machine rack and plate-loaded preacher curl bench on blue flooring',
+    caption: 'Smith & Preacher Curl',
+  },
+  {
+    id: 'gallery-8',
+    src: '/assets/aistudio/image_178385f7.png',
+    alt: 'Dual cable multi-station and strength machines under overhead track lighting',
+    caption: 'Multi-Station Cables',
+  },
+  {
+    id: 'gallery-9',
+    src: '/assets/aistudio/image_c17b9195.png',
+    alt: 'Blue training floor with Viva Fitness multi-station and cable machines',
+    caption: 'Functional Floor Zone',
+  },
+  {
+    id: 'gallery-10',
+    src: '/assets/aistudio/image_f02d1394.png',
+    alt: 'Yellow plate-loaded shoulder and squat press machine beside mirrors',
+    caption: 'Shoulder & Squat Machine',
+  },
+  {
+    id: 'gallery-11',
+    src: '/assets/aistudio/image_f312ee02.png',
+    alt: 'Viva Fitness assisted pull-up and dip station on blue rubber flooring',
+    caption: 'Assisted Pull-Up & Dip',
+  },
+  {
+    id: 'gallery-12',
+    src: '/assets/aistudio/image_78669e5e.png',
+    alt: 'Full free weight wall with hex dumbbells, chrome rack, and EZ curl bar',
+    caption: 'Free Weight Wall',
+  },
+  {
+    id: 'gallery-13',
+    src: '/assets/aistudio/image_0d225147.png',
+    alt: 'Glass entrance door opening onto the green turf strip and gym floor',
+    caption: 'Studio Glass Entrance',
+  },
+  {
+    id: 'gallery-14',
+    src: '/assets/aistudio/image_302c04a6.png',
+    alt: 'Pair of Viva Fitness commercial treadmills beside the bright windows',
+    caption: 'Viva Fitness Treadmills',
+  },
+  {
+    id: 'gallery-15',
+    src: '/assets/aistudio/image_c232620f.png',
+    alt: 'Cardio room with elliptical cross trainers, spin bike, and exercise ball',
+    caption: 'Cross Trainers & Spin',
+  },
+  {
+    id: 'gallery-16',
+    src: '/assets/aistudio/image_d57d785e.png',
+    alt: 'Harco elliptical, Viva Fitness spin bike, and recumbent cycle in cardio zone',
+    caption: 'Cardio & Cycle Row',
+  },
+  {
+    id: 'gallery-17',
+    src: '/assets/aistudio/image_7154aaa6.png',
+    alt: 'Main barbell bench floor with twin speakers and wall-mounted sound system inside VN Fitness Spott',
+    caption: 'Sound System & Bench Floor',
+  },
+  {
+    id: 'gallery-18',
+    src: '/assets/aistudio/image_f19d6ceb.png',
+    alt: 'Ventilated gym floor with bright ceiling lights, yellow beams, wide windows, and wall mirrors',
+    caption: 'Bright & Airy Training Hall',
   },
 ];
 
@@ -767,23 +847,73 @@ export interface TestimonialItem {
 
 export const TESTIMONIALS: TestimonialItem[] = [
   {
-    id: 'suresh',
+    id: 'member-1',
+    author: 'Member 1',
     quote:
-      "Came in after office hours with zero idea what to do. Senthilkumar anna built my plan and I'm down 8 kg.",
-    author: 'Suresh M.',
+      'Dropping from 108 kg to 82 kg changed how I feel every day. Steady coaching kept me on track.',
     rating: 5,
   },
   {
-    id: 'anitha',
+    id: 'member-2',
+    author: 'Member 2',
     quote:
-      'Clean gym, no judgement, and the trainers really push you. Best decision this year.',
-    author: 'Anitha K.',
+      'Lost 21 kg safely through regular training and simple diet changes that actually fit my routine.',
     rating: 5,
   },
   {
-    id: 'imran',
-    quote: 'Closest good gym to Mannady Metro. I train before work every day.',
-    author: 'Imran B.',
+    id: 'member-3',
+    author: 'Member 3',
+    quote:
+      'Going from 90 kg to 76 kg felt doable because the trainers checked my form in every session.',
+    rating: 5,
+  },
+  {
+    id: 'member-4',
+    author: 'Member 4',
+    quote:
+      'Started skinny at 44 kg and built real strength and confidence with guided workouts.',
+    rating: 5,
+  },
+  {
+    id: 'member-5',
+    author: 'Member 5',
+    quote:
+      'From 100 kg down to 79 kg — consistent morning sessions and clear plans made all the difference.',
+    rating: 5,
+  },
+  {
+    id: 'member-6',
+    author: 'Member 6',
+    quote:
+      'Never thought I could go from 91 kg to 59 kg. The positive floor energy kept me coming back.',
+    rating: 5,
+  },
+  {
+    id: 'member-7',
+    author: 'Member 7',
+    quote:
+      'Down 8 kg from 89 kg to 81 kg while getting much stronger and leaner than before.',
+    rating: 5,
+  },
+  {
+    id: 'member-8',
+    author: 'Member 8',
+    quote:
+      'Losing 40 kg from 112 kg to 72 kg took patience, and the coaches pushed me every step of the way.',
+    rating: 5,
+  },
+  {
+    id: 'member-9',
+    author: 'Member 9',
+    quote:
+      '94 kg to 85 kg with better stamina, cleaner lifts, and a healthier everyday lifestyle.',
+    rating: 5,
+  },
+  {
+    id: 'member-10',
+    author: 'Member 10',
+    quote:
+      'From 115 kg to 57 kg — losing 58 kg completely transformed my health and confidence.',
     rating: 5,
   },
 ];

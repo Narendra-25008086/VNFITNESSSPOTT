@@ -27,11 +27,11 @@ export function TrainersSection() {
           Tap a coach to see credentials and focus.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 items-start max-w-4xl mx-auto">
           {TRAINERS.map((trainer) => {
             const isOpen = Boolean(openIds[trainer.id]);
             const waText = encodeURIComponent(
-              `Hi VN Fitness Spott, I'd like to train with ${trainer.name} (${trainer.role}).`
+              `Hi VN Fitness Spott, I'd like to book a training session enquiry with ${trainer.name} (${trainer.role}).`
             );
             return (
               <div
@@ -47,12 +47,20 @@ export function TrainersSection() {
                   aria-controls={`trainer-bio-${trainer.id}`}
                   className="w-full text-left flex items-center md:flex-col md:items-stretch gap-4 md:gap-0 p-3 md:p-0 cursor-pointer"
                 >
-                  <GymImage
-                    src={trainer.image}
-                    alt={trainer.alt}
-                    fallbackLabel={trainer.name}
-                    className="w-20 h-24 md:w-full md:h-72 object-cover object-top rounded-xs md:rounded-none shrink-0"
-                  />
+                  <div className="relative w-24 h-28 md:w-full md:h-[420px] overflow-hidden rounded-xs md:rounded-none shrink-0 bg-surface-container-high">
+                    <img
+                      src={trainer.image}
+                      alt=""
+                      aria-hidden="true"
+                      className="hidden md:block absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-35 pointer-events-none"
+                    />
+                    <GymImage
+                      src={trainer.image}
+                      alt={trainer.alt}
+                      fallbackLabel={trainer.name}
+                      className="relative w-full h-full object-contain object-center"
+                    />
+                  </div>
                   <div className="flex-1 min-w-0 md:p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div>
