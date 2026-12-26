@@ -17,6 +17,7 @@ import {
   UserCheck,
   Utensils,
 } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import { ChampionsSection } from './components/ChampionsSection';
 import { ContactSection } from './components/ContactSection';
 import { EnquiryForm } from './components/EnquiryForm';
@@ -713,6 +714,9 @@ export default function App() {
           <MessageCircle className="w-6 h-6" aria-hidden="true" />
         </span>
       </a>
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 }
