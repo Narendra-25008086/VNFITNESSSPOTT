@@ -83,14 +83,26 @@ async function startServer() {
   app.set('trust proxy', process.env.TRUST_PROXY === 'true' ? 1 : false);
   app.disable('x-powered-by');
 
-  app.use((_req, res, next) => {
+  app.use((req, res, next) => {
+    const isPdf = req.path.toLowerCase().endsWith('.pdf');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+    if (isPdf) {
+      res.setHeader('Content-Disposition', 'inline');
+    }
     if (isProduction) {
-      res.setHeader('X-Frame-Options', 'DENY');
-      res.setHeader('Content-Security-Policy', PRODUCTION_CSP);
+      if (isPdf) {
+        res.setHeader(
+          'Content-Security-Policy',
+          "default-src 'self'; object-src 'self'; frame-ancestors 'self'"
+        );
+        res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+      } else {
+        res.setHeader('X-Frame-Options', 'DENY');
+        res.setHeader('Content-Security-Policy', PRODUCTION_CSP);
+      }
       res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
     }
     next();
