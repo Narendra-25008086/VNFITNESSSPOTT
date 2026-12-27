@@ -1,6 +1,13 @@
 import { type FormEvent, useEffect, useState } from 'react';
 import { Hand, Loader2, MessageCircle, Phone, RotateCcw } from 'lucide-react';
 import { GYM_CONTACT, type InterestOption } from '../data/gymData';
+import {
+  ALLOWED_GOALS,
+  ALLOWED_INTERESTS,
+  ALLOWED_TIMES,
+  ENQUIRY_LIMITS,
+  validateEnquiryPayload,
+} from '../lib/enquiryValidation';
 
 interface EnquiryRecord {
   id: string;
@@ -19,10 +26,6 @@ interface EnquiryFormProps {
   onInterestChange: (value: InterestOption | '') => void;
   onClearPlan: () => void;
 }
-
-const PHONE_FORMAT_RE = /^[+\d\s\-()]{10,20}$/;
-const SHEETS_WEBHOOK_FALLBACK_URL =
-  'https://script.google.com/macros/s/AKfycbwXQV3WTLKQPHztJn8XrKSp1om2arUFKWDKR0lL_lcLaXjHzSEncyReFninE4ZHodJXKA/exec';
 
 export function EnquiryForm({
   selectedInterest,
@@ -45,90 +48,71 @@ export function EnquiryForm({
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const trimmedName = name.replace(/[\u0000-\u001F\u007F]/g, ' ').trim();
-    const trimmedPhone = phone.trim();
-    const digits = trimmedPhone.replace(/\D/g, '');
-
-    if (trimmedName.length < 2) {
-      setError('Please enter your full name.');
-      return;
-    }
-    if (!PHONE_FORMAT_RE.test(trimmedPhone) || digits.length < 10 || digits.length > 15) {
-      setError('Please enter a valid 10-digit phone number.');
-      return;
-    }
-    if (!selectedInterest) {
-      setError('Please select your interest.');
-      return;
-    }
-    if (!goal) {
-      setError('Please select your goal.');
-      return;
-    }
-    if (!preferredTime) {
-      setError('Please select your preferred time.');
-      return;
-    }
-
-    const record: EnquiryRecord = {
-      id: `${Date.now()}`,
-      name: trimmedName,
-      phone: trimmedPhone,
+    const validation = validateEnquiryPayload({
+      name,
+      phone,
       interest: selectedInterest,
       goal,
       preferredTime,
-      selectedPlan,
+      selectedPlan: selectedPlan ?? null,
+    });
+
+    if (!validation.ok) {
+      setError(validation.error);
+      return;
+    }
+
+    const validated = validation.data;
+    const requestPayload = {
+      name: validated.name,
+      phone: validated.phone,
+      interest: validated.interest,
+      goal: validated.goal,
+      preferredTime: validated.preferredTime,
+      selectedPlan: validated.selectedPlan,
+    };
+
+    const record: EnquiryRecord = {
+      id: `${Date.now()}`,
+      ...requestPayload,
       createdAt: new Date().toISOString(),
     };
 
     setIsSubmitting(true);
-    let saved = false;
+    setError(null);
     try {
       const apiRes = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(record),
+        body: JSON.stringify(requestPayload),
       });
-      if (apiRes.ok) {
-        const data = (await apiRes.json().catch(() => null)) as {
-          ok?: boolean;
-          sheetSaved?: boolean;
-        } | null;
-        saved = Boolean(data?.ok && data?.sheetSaved !== false);
+
+      const data = (await apiRes.json().catch(() => null)) as {
+        ok?: boolean;
+        sheetSaved?: boolean;
+        error?: string;
+      } | null;
+
+      if (!apiRes.ok) {
+        setIsSubmitting(false);
+        setError(
+          data?.error ||
+            'Could not submit your enquiry right now. Please check your details and try again.'
+        );
+        return;
       }
+
+      const saved = Boolean(data?.ok && data?.sheetSaved !== false);
+      setIsSubmitting(false);
+      setSheetSaved(saved);
+      setSubmitted(record);
+      setError(null);
     } catch {
-      // Fallback below handles static hosts or unreachable backend
+      setIsSubmitting(false);
+      setError(
+        'Could not reach our server right now. Please check your connection and try again, or message us on WhatsApp.'
+      );
     }
-
-    if (!saved) {
-      const escapeSheetCell = (val: string) =>
-        /^[=+\-@\t\r]/.test(val) ? `'${val}` : val;
-      try {
-        const directRes = await fetch(SHEETS_WEBHOOK_FALLBACK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          redirect: 'follow',
-          body: JSON.stringify({
-            submittedAt: record.createdAt,
-            name: escapeSheetCell(record.name),
-            phone: escapeSheetCell(record.phone),
-            interest: escapeSheetCell(record.interest),
-            goal: escapeSheetCell(record.goal),
-            preferredTime: escapeSheetCell(record.preferredTime),
-            selectedPlan: escapeSheetCell(record.selectedPlan || '—'),
-          }),
-        });
-        const contentType = directRes.headers.get('content-type') || '';
-        saved = directRes.ok && !contentType.includes('text/html');
-      } catch {
-        saved = false;
-      }
-    }
-
-    setIsSubmitting(false);
-    setSheetSaved(saved);
-    setSubmitted(record);
-    setError(null);
   };
 
   const resetForm = () => {
@@ -241,6 +225,7 @@ export function EnquiryForm({
                   <input
                     type="text"
                     required
+                    maxLength={ENQUIRY_LIMITS.nameMax}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
@@ -261,10 +246,11 @@ export function EnquiryForm({
                     <input
                       type="tel"
                       required
-                      inputMode="numeric"
+                      inputMode="tel"
+                      maxLength={ENQUIRY_LIMITS.phoneMaxLength}
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="Enter your mobile number"
+                      placeholder="Enter your mobile number (e.g. +91 98765 43210)"
                       autoComplete="tel"
                       className="w-full bg-surface-container-high border border-outline focus:border-primary focus:ring-1 focus:ring-primary text-on-surface placeholder-on-surface-variant/70 rounded-sm pl-10 pr-3.5 py-3 text-sm md:text-base outline-none"
                     />
@@ -286,11 +272,11 @@ export function EnquiryForm({
                     <option value="" disabled>
                       Select your interest
                     </option>
-                    <option value="Weight Training">Weight Training</option>
-                    <option value="Cardio">Cardio</option>
-                    <option value="Personal Training">Personal Training</option>
-                    <option value="Diet Plan">Diet Plan</option>
-                    <option value="Affordable Supplements">Affordable Supplements</option>
+                    {ALLOWED_INTERESTS.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
                   </select>
                 </label>
 
@@ -310,9 +296,11 @@ export function EnquiryForm({
                       <option value="" disabled>
                         Select your goal
                       </option>
-                      <option value="Weight Loss">Weight Loss</option>
-                      <option value="Muscle Gain">Muscle Gain</option>
-                      <option value="General Fitness">General Fitness</option>
+                      {ALLOWED_GOALS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
                     </select>
                   </label>
                   <label className="flex flex-col gap-1.5">
@@ -330,9 +318,11 @@ export function EnquiryForm({
                       <option value="" disabled>
                         Select preferred time
                       </option>
-                      <option value="Morning (5:00–10:30 AM Mon–Sat · Sun 6:00–10:00 AM)">Morning (5:00–10:30 AM Mon–Sat · Sun 6:00–10:00 AM)</option>
-                      <option value="Ladies Only (11:00 AM–3:30 PM)">Ladies Only (11:00 AM–3:30 PM)</option>
-                      <option value="Evening (4:00–10:00 PM · Mon–Sat)">Evening (4:00–10:00 PM · Mon–Sat)</option>
+                      {ALLOWED_TIMES.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
                     </select>
                   </label>
                 </div>

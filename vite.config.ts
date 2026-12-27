@@ -39,8 +39,34 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      sourcemap: false,
+    },
     server: {
       allowedHosts: true as const,
+      fs: {
+        strict: true,
+        deny: [
+          '.env',
+          '.env.*',
+          '*.crt',
+          '*.pem',
+          '*.map',
+          'server.ts',
+          'server.js',
+          'api/**',
+          'package.json',
+          'package-lock.json',
+          'bun.lock',
+          'bun.lockb',
+          'vercel.json',
+          'vite.config.ts',
+          'tsconfig.json',
+          'firebase-applet-config.json',
+          'metadata.json',
+          '.git/**',
+        ],
+      },
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
