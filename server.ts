@@ -9,6 +9,7 @@ import {
   getWebhookConfig,
   isAllowedOrigin,
   isDuplicateSubmission,
+  isValidAppsScriptUrl,
   recordSubmission,
 } from './api/_security.ts';
 import {
@@ -18,7 +19,17 @@ import {
   validateEnquiryPayload,
 } from './src/lib/enquiryValidation.ts';
 
-dotenv.config();
+const envResult = dotenv.config();
+if (
+  envResult.parsed?.GOOGLE_SHEETS_WEBHOOK_URL &&
+  !isValidAppsScriptUrl((process.env.GOOGLE_SHEETS_WEBHOOK_URL || '').trim().replace(/^["']|["']$/g, '')) &&
+  isValidAppsScriptUrl(envResult.parsed.GOOGLE_SHEETS_WEBHOOK_URL.trim().replace(/^["']|["']$/g, ''))
+) {
+  console.warn(
+    'Runtime GOOGLE_SHEETS_WEBHOOK_URL is not an Apps Script /exec URL; using valid URL from .env.'
+  );
+  process.env.GOOGLE_SHEETS_WEBHOOK_URL = envResult.parsed.GOOGLE_SHEETS_WEBHOOK_URL.trim();
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

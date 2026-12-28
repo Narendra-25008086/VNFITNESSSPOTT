@@ -97,7 +97,9 @@ export function EnquiryForm({
         setIsSubmitting(false);
         setError(
           data?.error ||
-            'Could not submit your enquiry right now. Please check your details and try again.'
+            (apiRes.status >= 500
+              ? 'Our enquiry server is temporarily unavailable. Please try again in a moment or message us on WhatsApp.'
+              : 'Could not submit your enquiry right now. Please check your details and try again.')
         );
         return;
       }
