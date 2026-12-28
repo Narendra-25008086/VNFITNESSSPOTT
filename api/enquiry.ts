@@ -134,7 +134,18 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
     return;
   }
 
-  const { url: webhookUrl, secret: webhookSecret } = getWebhookConfig();
+  const webhookConfig = getWebhookConfig();
+  if (!webhookConfig.ok) {
+    res.status(503).json({
+      ok: false,
+      sheetSaved: false,
+      configured: false,
+      error: webhookConfig.error,
+    });
+    return;
+  }
+
+  const { url: webhookUrl, secret: webhookSecret } = webhookConfig;
   const createdAt = new Date().toISOString();
 
   const outboundPayload: Record<string, string> = {

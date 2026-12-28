@@ -27,6 +27,74 @@ export default defineConfig(() => {
           }
         },
       },
+      // Prevents Vite from serving backend API files, source maps, or config files
+      // even if someone starts Vite directly instead of `npm run dev` (tsx server.ts).
+      {
+        name: 'block-private-api-and-source-files',
+        configureServer(server) {
+          const blockedExact = new Set([
+            '/server.ts',
+            '/server.js',
+            '/vite.config.ts',
+            '/vite.config.js',
+            '/package.json',
+            '/package-lock.json',
+            '/bun.lock',
+            '/bun.lockb',
+            '/vercel.json',
+            '/tsconfig.json',
+            '/firebase-applet-config.json',
+            '/metadata.json',
+            '/firestore.rules',
+            '/firebase-blueprint.json',
+          ]);
+
+          server.middlewares.use((req, res, next) => {
+            const rawUrl = req.url || '/';
+            let decoded = rawUrl;
+            try {
+              decoded = decodeURIComponent(rawUrl);
+            } catch {
+              res.statusCode = 400;
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.setHeader('Cache-Control', 'no-store');
+              res.setHeader('X-Content-Type-Options', 'nosniff');
+              res.end(JSON.stringify({ok: false, error: 'Bad request.'}));
+              return;
+            }
+            const normalized = decoded.replace(/\\/g, '/').toLowerCase().split('?')[0];
+
+            if (normalized === '/api/enquiry' || normalized === '/api/enquiry/') {
+              res.statusCode = 405;
+              res.setHeader('Allow', 'POST');
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.setHeader('Cache-Control', 'no-store');
+              res.setHeader('X-Content-Type-Options', 'nosniff');
+              res.end(JSON.stringify({ok: false, error: 'Method not allowed.'}));
+              return;
+            }
+
+            if (
+              normalized.includes('..') ||
+              normalized.startsWith('/api/') ||
+              normalized.endsWith('.map') ||
+              normalized.includes('/.env') ||
+              normalized.includes('/.git/') ||
+              normalized === '/.git' ||
+              blockedExact.has(normalized)
+            ) {
+              res.statusCode = 404;
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.setHeader('Cache-Control', 'no-store');
+              res.setHeader('X-Content-Type-Options', 'nosniff');
+              res.end(JSON.stringify({ok: false, error: 'Not found.'}));
+              return;
+            }
+
+            next();
+          });
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.

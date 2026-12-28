@@ -67,6 +67,7 @@ function isBlockedPrivatePath(rawUrlPath: string): boolean {
   }
   const normalized = decoded.replace(/\\/g, '/').toLowerCase().split('?')[0];
 
+  if (normalized.includes('..')) return true;
   if (normalized.endsWith('.map')) return true;
   if (normalized.includes('/.env') || normalized === '/.env') return true;
   if (normalized.includes('/.git/') || normalized === '/.git') return true;
@@ -196,7 +197,18 @@ async function startServer() {
       return;
     }
 
-    const { url: webhookUrl, secret: webhookSecret } = getWebhookConfig();
+    const webhookConfig = getWebhookConfig();
+    if (!webhookConfig.ok) {
+      res.status(503).json({
+        ok: false,
+        sheetSaved: false,
+        configured: false,
+        error: webhookConfig.error,
+      });
+      return;
+    }
+
+    const { url: webhookUrl, secret: webhookSecret } = webhookConfig;
     const createdAt = new Date().toISOString();
 
     const outboundPayload: Record<string, string> = {

@@ -213,20 +213,33 @@ export function isValidAppsScriptUrl(value: string): boolean {
   }
 }
 
-export function getWebhookConfig(): { url: string; secret: string } {
-  const defaultWebhookUrl =
-    'https://script.google.com/macros/s/AKfycbwXQV3WTLKQPHztJn8XrKSp1om2arUFKWDKR0lL_lcLaXjHzSEncyReFninE4ZHodJXKA/exec';
+export type WebhookConfigResult =
+  | { ok: true; url: string; secret: string }
+  | { ok: false; error: string };
+
+export function getWebhookConfig(): WebhookConfigResult {
   const envWebhookUrl = (process.env.GOOGLE_SHEETS_WEBHOOK_URL || '')
     .trim()
     .replace(/^["']|["']$/g, '');
 
-  const url = isValidAppsScriptUrl(envWebhookUrl) ? envWebhookUrl : defaultWebhookUrl;
-  if (envWebhookUrl && !isValidAppsScriptUrl(envWebhookUrl)) {
-    console.warn(
-      'Ignoring invalid GOOGLE_SHEETS_WEBHOOK_URL env value; using verified default webhook URL.'
-    );
+  if (!envWebhookUrl) {
+    console.error('GOOGLE_SHEETS_WEBHOOK_URL is not configured.');
+    return {
+      ok: false,
+      error:
+        'Enquiry service is temporarily unavailable. Please try again later or contact us on WhatsApp.',
+    };
+  }
+
+  if (!isValidAppsScriptUrl(envWebhookUrl)) {
+    console.error('GOOGLE_SHEETS_WEBHOOK_URL is invalid.');
+    return {
+      ok: false,
+      error:
+        'Enquiry service is temporarily unavailable. Please try again later or contact us on WhatsApp.',
+    };
   }
 
   const secret = (process.env.GOOGLE_SHEETS_WEBHOOK_SECRET || '').trim();
-  return { url, secret };
+  return { ok: true, url: envWebhookUrl, secret };
 }
