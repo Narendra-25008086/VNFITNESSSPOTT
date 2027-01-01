@@ -9,7 +9,7 @@ export const GYM_CONTACT = {
   whatsappDefaultUrl:
     'https://wa.me/917401087151?text=Hi%20VN%20Fitness%20Spott%2C%20I%20want%20to%20enquire%20about%20membership%20and%20gym%20timings.',
   whatsappOffersUrl:
-    'https://wa.me/917401087151?text=Hi%20VN%20Fitness%20Spott%2C%20I%20want%20to%20claim%20the%20Christmas%20Special%20Offer%20(Dec%2025%20%E2%80%93%2029).%20Please%20share%20details.',
+    'https://wa.me/917401087151?text=Hi%20VN%20Fitness%20Spott%2C%20I%20want%20to%20claim%20the%20New%20Year%20Special%20Offer%20(Jan%201%20%E2%80%93%2007).%20Please%20share%20details.',
   whatsappOffersNotifyUrl:
     'https://wa.me/917401087151?text=Hi%20VN%20Fitness%20Spott%2C%20please%20notify%20me%20when%20your%20next%20special%20offer%20goes%20live!',
   whatsappVisitUrl:

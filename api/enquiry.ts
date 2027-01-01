@@ -295,14 +295,14 @@ const ALLOWED_PLANS_SET = new Set([
   'Personal Training – Quarterly (₹7,499)',
   'Personal Training – Half-Yearly (₹14,999)',
   'Personal Training – Annual (₹29,999)',
-  'Christmas Offer · Gym Only · 1 Month (₹1,000)',
-  'Christmas Offer · Gym Only · 3 Months (₹2,000)',
-  'Christmas Offer · Gym Only · 6 Months (₹3,500)',
-  'Christmas Offer · Gym Only · 1 Year (₹4,500)',
-  'Christmas Offer · Gym + Cardio · 1 Month (₹1,400)',
-  'Christmas Offer · Gym + Cardio · 3 Months (₹3,000)',
-  'Christmas Offer · Gym + Cardio · 6 Months (₹4,500)',
-  'Christmas Offer · Gym + Cardio · 1 Year (₹5,500)',
+  'New Year Offer · Gym Only · 1 Month (₹1,000)',
+  'New Year Offer · Gym Only · 3 Months (₹2,000)',
+  'New Year Offer · Gym Only · 6 Months (₹3,500)',
+  'New Year Offer · Gym Only · 1 Year (₹4,500)',
+  'New Year Offer · Gym + Cardio · 1 Month (₹1,400)',
+  'New Year Offer · Gym + Cardio · 3 Months (₹3,000)',
+  'New Year Offer · Gym + Cardio · 6 Months (₹4,500)',
+  'New Year Offer · Gym + Cardio · 1 Year (₹5,500)',
 ]);
 
 const PHONE_FORMAT_RE =
@@ -561,7 +561,15 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
       return;
     }
 
-    const parsed = parseBody(req.body);
+    let rawBody: unknown;
+    try {
+      rawBody = req.body;
+    } catch {
+      res.status(400).json({ ok: false, error: 'Malformed JSON request body.' });
+      return;
+    }
+
+    const parsed = parseBody(rawBody);
     if (!parsed.ok) {
       res.status(parsed.status).json({ ok: false, error: parsed.error });
       return;

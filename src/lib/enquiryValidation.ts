@@ -49,21 +49,21 @@ const CATEGORY_PLAN_LABELS: string[] = MEMBERSHIP_CATEGORIES.flatMap((category) 
   category.plans.map((plan) => `${category.tabLabel} – ${plan.name} (${plan.price})`)
 );
 
-// Matches the exact Christmas Offer plan strings emitted by OffersSection.tsx (8 plans)
-const CHRISTMAS_OFFER_PLAN_LABELS: string[] = [
-  'Christmas Offer · Gym Only · 1 Month (₹1,000)',
-  'Christmas Offer · Gym Only · 3 Months (₹2,000)',
-  'Christmas Offer · Gym Only · 6 Months (₹3,500)',
-  'Christmas Offer · Gym Only · 1 Year (₹4,500)',
-  'Christmas Offer · Gym + Cardio · 1 Month (₹1,400)',
-  'Christmas Offer · Gym + Cardio · 3 Months (₹3,000)',
-  'Christmas Offer · Gym + Cardio · 6 Months (₹4,500)',
-  'Christmas Offer · Gym + Cardio · 1 Year (₹5,500)',
+// Matches the exact New Year Offer plan strings emitted by OffersSection.tsx (8 plans)
+const NEW_YEAR_OFFER_PLAN_LABELS: string[] = [
+  'New Year Offer · Gym Only · 1 Month (₹1,000)',
+  'New Year Offer · Gym Only · 3 Months (₹2,000)',
+  'New Year Offer · Gym Only · 6 Months (₹3,500)',
+  'New Year Offer · Gym Only · 1 Year (₹4,500)',
+  'New Year Offer · Gym + Cardio · 1 Month (₹1,400)',
+  'New Year Offer · Gym + Cardio · 3 Months (₹3,000)',
+  'New Year Offer · Gym + Cardio · 6 Months (₹4,500)',
+  'New Year Offer · Gym + Cardio · 1 Year (₹5,500)',
 ];
 
 export const ALLOWED_PLANS: readonly string[] = [
   ...CATEGORY_PLAN_LABELS,
-  ...CHRISTMAS_OFFER_PLAN_LABELS,
+  ...NEW_YEAR_OFFER_PLAN_LABELS,
 ];
 
 export const ALLOWED_PLANS_SET = new Set<string>(ALLOWED_PLANS);

@@ -12,8 +12,8 @@ import {
 import { GYM_CONTACT, type InterestOption } from '../data/gymData';
 import { GymImage } from './GymImage';
 
-// Offer runs Dec 25 – 29, 2026 (ends Dec 29 at 11:59:59 PM IST)
-const OFFER_END_MS = new Date('2026-12-29T23:59:59+05:30').getTime();
+// Offer runs Jan 1 – 07, 2027 (ends Jan 7 at 11:59:59 PM IST)
+const OFFER_END_MS = new Date('2027-01-07T23:59:59+05:30').getTime();
 
 interface OfferTier {
   duration: string;
@@ -145,7 +145,7 @@ function OfferTable({
               href="#enquiry"
               onClick={() =>
                 onSelectPlan?.(
-                  `Christmas Offer · ${title} · ${tier.duration}`,
+                  `New Year Offer · ${title} · ${tier.duration}`,
                   tier.offerPrice,
                   interest
                 )
@@ -246,17 +246,17 @@ export function OffersSection({ onSelectPlan }: OffersSectionProps) {
             <div className="inline-flex items-center gap-2 text-primary mb-1.5">
               <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="font-mono text-xs font-bold uppercase tracking-widest">
-                Dec 25 – 29 · Limited Time
+                Jan 1 – 07 · Limited Time
               </span>
             </div>
             <h2
               id="offers-heading"
               className="font-headline text-[32px] sm:text-[40px] md:text-[48px] leading-none text-on-surface uppercase tracking-[0.8px]"
             >
-              Christmas <span className="text-primary">Special Offer</span>
+              New Year <span className="text-primary">Special Offer</span>
             </h2>
             <p className="font-body text-sm md:text-base text-on-surface-variant mt-2">
-              Get fit this Christmas! Tap Select on any plan to lock in your offer.
+              New Year, New You! Get fit this New Year! Tap Select on any plan to lock in your offer.
             </p>
           </div>
           <span className="self-start sm:self-end font-mono text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-xs bg-primary text-on-primary">
@@ -297,15 +297,15 @@ export function OffersSection({ onSelectPlan }: OffersSectionProps) {
 
         {/* 2-Column Website-Native Yellow/Gold Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Exact Cropped Model Photo — Matched Aspect Ratio (592x765) */}
+          {/* Exact Cropped Model Photo — Matched Aspect Ratio (660x880) */}
           <div className="lg:col-span-4 flex justify-center">
             <div className="w-full max-w-[360px] lg:max-w-none p-[5px] rounded-sm bg-gradient-to-br from-[#FFD23F] via-[#D4A017] to-[#8F6500] shadow-lg flex flex-col">
               <div className="overflow-hidden rounded-[2px] border border-surface/80 bg-surface-container flex flex-col flex-1">
-                <div className="aspect-[592/765] w-full overflow-hidden bg-surface-container-high">
+                <div className="aspect-[660/880] w-full overflow-hidden bg-surface-container-high">
                   <GymImage
-                    src="/assets/aistudio/christmas_offer_model.jpg"
-                    alt="VN Fitness Spott athlete wearing a Santa hat flexing for the Christmas Special Offer"
-                    fallbackLabel="VN Fitness Spott Christmas Offer"
+                    src="/assets/aistudio/new_year_offer_model.jpg"
+                    alt="VN Fitness Spott athlete flexing for the New Year Special Offer"
+                    fallbackLabel="VN Fitness Spott New Year Offer"
                     className="w-full h-full object-cover object-center"
                   />
                 </div>
@@ -314,7 +314,7 @@ export function OffersSection({ onSelectPlan }: OffersSectionProps) {
                     Train · Transform · Thrive
                   </span>
                   <span className="font-headline text-[24px] sm:text-[26px] leading-tight text-on-surface uppercase tracking-[0.8px] block mt-0.5">
-                    Get Fit This Christmas!
+                    Get Fit This New Year!
                   </span>
                   <span className="font-mono text-xs text-on-surface-variant block mt-0.5">
                     Stronger You… Happier You…
